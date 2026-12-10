@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test Anjing</title>
+<meta name="claude:search" content="Test Anjing adalah aplikasi simulasi asesmen online untuk latihan ujian promosi karier level senior manager. Peserta memilih tes lalu mengerjakannya berwaktu, satu soal per layar, dengan soal acak dari bank: numerik, berpikir kritis, verbal, ketelitian, kepemimpinan, penilaian bisnis, dan gaya kerja Big Five. Hasilnya langsung tampil dengan skor per tes, profil kepribadian, pembahasan, dan daftar sumber acuan. Tampilannya mirip platform tes rekrutmen online, dengan warna bola tenis dan maskot anjing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool: friendly, but serious like a real exam
+   IDEA an online assessment console whose brand is a dog and its tennis ball
+   PICTURE the live question card itself; a sitting geometric dog on the intro and break screens
+   COLOUR white ground, near-black ink, tennis-ball yellow-green field, collar-coral accent
+   TYPE Figtree 800 for titles, Figtree for text
+   LAYOUT ball band with title and start form; on a laptop the question sits left and answers right; on a phone everything stacks over a sticky footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121310);--ink:light-dark(#16171a,#eef0e8);--mute:light-dark(#5b5f66,#a6ab9f);--line:light-dark(#e2e4dd,#2e3129);--card:light-dark(#f4f5ef,#1c1e18);--ball:light-dark(#dcef3c,#cde033);--on:#16171a;--coral:light-dark(#e2432a,#ff6b4d);--ok:light-dark(#0f7d48,#52c98d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+#app{min-height:100%;display:flex;flex-direction:column}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin-inline:auto;width:100%}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:22px}
+p{margin:0 0 1em}
+.lead{font-size:17px;max-width:62ch}
+.small{font-size:13px;color:var(--mute)}
+.top{background:var(--ball);color:var(--on);padding:14px max(5vw,16px) 0}
+.nav{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.nav svg{width:36px;height:36px;flex:none}
+.nav .sub{margin-left:auto;font-weight:600;font-size:14px;text-align:right}
+.top.solo{padding-bottom:14px}
+.hero{background:var(--ball);color:var(--on)}
+.hero .small{color:#3d4128}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.start label{display:block;font-weight:700;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+#nm{font:inherit;font-size:16px;height:52px;padding:0 16px;border:2px solid var(--on);border-radius:12px;background:#fff;color:#16171a;flex:1 1 200px}
+.btn{font:inherit;font-weight:700;font-size:16px;min-height:52px;padding:0 26px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--bg);cursor:pointer;white-space:nowrap}
+.hero .btn{background:var(--on);color:#fff;border-color:var(--on)}
+.btn:hover{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn:disabled,.hero .btn:disabled{opacity:.35;cursor:not-allowed;background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.hero .btn:disabled{background:var(--on);border-color:var(--on);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--card);color:var(--ink);border-color:var(--ink)}
+.btn.sm{min-height:44px;font-size:14px;padding:0 18px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
+.tests{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.tests li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.tests li.off{opacity:.5}
+.tests input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ink);cursor:pointer}
+.tests label{cursor:pointer}
+.tests b{font-size:18px}
+.tests p{margin:4px 0 0;color:var(--mute);font-size:15px;grid-column:2/-1}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin:2px 0 0 6px;vertical-align:2px}
+.tm{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.tm small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+.tot{display:flex;justify-content:space-between;gap:12px;padding:14px 0;font-weight:800}
+.rules{margin:0 0 28px;padding-left:20px}
+.rules li{margin-bottom:8px}
+.hist{list-style:none;margin:0 0 12px;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hist small{display:block;color:var(--mute);font-size:13px}
+.hist b{font-size:20px;white-space:nowrap}
+.src{background:var(--card);border-top:1px solid var(--line)}
+.srcl{columns:2 340px;column-gap:48px;margin:0;padding-left:20px}
+.srcl li{break-inside:avoid;margin-bottom:12px;font-size:15px}
+.srcl span{display:block;color:var(--mute);font-size:14px}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:20px 0 24px;padding:0}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:0;font-weight:800;font-size:22px}
+.note{background:var(--card);border-radius:12px;padding:14px 16px;max-width:62ch}
+.art{background:var(--ball);border-radius:24px;display:grid;place-items:end center;min-height:300px;overflow:hidden;padding-top:24px}
+.art svg{width:min(100%,380px);height:auto;display:block}
+.qbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.qb-in{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px)}
+.qb-in svg{width:30px;height:30px;flex:none;color:var(--ink)}
+.qt{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc{color:var(--mute);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.timer{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;padding:6px 14px;border-radius:999px;background:var(--ball);color:var(--on);font-size:18px;white-space:nowrap}
+.timer.low{background:var(--coral);color:#fff}
+.prog{height:5px;background:var(--line)}
+.prog i{display:block;height:100%;background:var(--coral);transition:width .4s ease}
+.qmain{flex:1}
+.qgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.stem{user-select:none;-webkit-user-select:none}
+.qn{color:var(--mute);font-weight:600;font-size:14px;margin-bottom:10px}
+.qq{font-size:clamp(18px,2vw,21px);font-weight:600;line-height:1.45;margin:0 0 1em}
+.qq .cmp{font-size:16px}
+.cmp{display:grid;gap:8px;margin:14px 0 4px;font-weight:500}
+.cmp div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:15px;overflow-wrap:anywhere}
+.cmp small{display:block;font-family:Figtree,system-ui,sans-serif;color:var(--mute);font-size:13px;font-weight:600}
+.psg{background:var(--card);border-left:4px solid var(--ball);border-radius:0 12px 12px 0;padding:14px 16px;margin-bottom:18px;font-size:16px}
+.psg b{display:block;margin-bottom:4px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;font:inherit;font-size:16px;width:100%;min-height:56px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+.opt:hover{border-color:var(--mute)}
+.opt[aria-checked=true]{border-color:var(--ink);background:color-mix(in srgb,var(--ball) 42%,var(--bg))}
+.key{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid currentColor;font-size:14px}
+.opt[aria-checked=true] .key{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qfoot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px) max(12px,env(safe-area-inset-bottom,0px))}
+.qf-in{display:flex;justify-content:flex-end;gap:10px}
+.veil{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;place-items:center;padding:16px}
+.vbox{max-width:440px;background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:28px}
+.scroll{overflow-x:auto}
+.dt{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:20px}
+.dt caption{text-align:left;font-weight:700;margin-bottom:8px}
+.dt th,.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dt th:first-child,.dt td:first-child{text-align:left}
+.dt thead th{font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink)}
+.res-top{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:24px 48px;align-items:end}
+.big{text-align:right}
+.num{display:block;font-size:clamp(76px,12vw,132px);font-weight:800;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.num small{font-size:.38em;letter-spacing:0}
+.big span:last-child{display:block;font-weight:700;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 14px;border-radius:999px;border:2px solid var(--on);font-weight:700;font-size:14px}
+.bars{display:grid;gap:20px;margin-bottom:16px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+.bl{font-weight:700}
+.bv{font-weight:800;font-variant-numeric:tabular-nums}
+.bt{grid-column:1/-1;height:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bt i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.bt i.hi{background:var(--ok)}
+.bt i.lo{background:var(--coral)}
+.bar small{grid-column:1/-1;color:var(--mute);font-size:14px}
+.tr{margin-bottom:20px}
+.poles{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+.track{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,var(--card),color-mix(in srgb,var(--ball) 75%,var(--card)));border:1px solid var(--line);margin:6px 10px 0}
+.track i{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);transform:translate(-50%,-50%)}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32px}
+.rv{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.rv li{background:var(--card);border-radius:14px;padding:16px}
+.rv p{margin:6px 0 0}
+.rv .why{color:var(--mute);font-size:15px}
+.st{font-weight:700;font-size:13px;padding:2px 10px;border-radius:99px;display:inline-block;margin-right:8px}
+.st.ok{background:var(--ok);color:#fff}
+.st.no{background:var(--coral);color:#fff}
+.st.sk{background:var(--line);color:var(--ink)}
+.ct{font-size:13px;color:var(--mute);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+#msg{font-weight:600}
+@media(max-width:760px){.hero-in,.grid2,.intro,.qgrid,.res-top{grid-template-columns:minmax(0,1fr)}.big{text-align:left}.art{min-height:220px}.art svg{width:min(80%,300px)}.qf-in .btn{flex:1}.qb-in .qt{font-size:15px}.nav .sub{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="top solo"><div class="wrap nav">test anjing</div></div><div class="band"><div class="wrap"><h1>Simulasi ujian promosi Senior Manager</h1><p>Memuat…</p></div></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LK=['Sangat tidak sesuai','Tidak sesuai','Netral','Sesuai','Sangat sesuai'];
+const TFC=['Benar','Salah','Tidak dapat dipastikan'];
+const TR={E:['Ekstraversi','Tenang dan mandiri','Energik dan suka berinteraksi'],A:['Keramahan','Lugas dan berjarak','Empatik dan peduli'],C:['Kesungguhan','Fleksibel dan spontan','Teratur dan disiplin'],S:['Stabilitas emosi','Peka terhadap tekanan','Tenang dan stabil'],O:['Intelek dan imajinasi','Praktis dan konkret','Imajinatif dan suka ide abstrak']};
+const cmp=(a,b,la,lb)=>`<span class="cmp"><div><small>${la||'Data asli'}</small>${a}</div><div><small>${lb||'Salinan'}</small>${b}</div></span>`;
+const CTX={
+t1:'<table class="dt"><caption>Penjualan per wilayah (Rp miliar)</caption><thead><tr><th>Wilayah</th><th>2024</th><th>2025</th><th>Target 2025</th></tr></thead><tbody><tr><td>Jawa</td><td>120</td><td>138</td><td>145</td></tr><tr><td>Sumatera</td><td>60</td><td>66</td><td>63</td></tr><tr><td>Kalimantan</td><td>40</td><td>50</td><td>45</td></tr><tr><td>Sulawesi</td><td>30</td><td>27</td><td>33</td></tr></tbody></table>',
+t2:'<table class="dt"><caption>Layanan pelanggan 2025</caption><thead><tr><th>Kuartal</th><th>Tiket masuk</th><th>Selesai ≤ 24 jam</th><th>Biaya (Rp juta)</th></tr></thead><tbody><tr><td>K1</td><td>4.000</td><td>3.200</td><td>600</td></tr><tr><td>K2</td><td>5.000</td><td>4.250</td><td>700</td></tr><tr><td>K3</td><td>4.500</td><td>3.960</td><td>648</td></tr><tr><td>K4</td><td>6.000</td><td>4.800</td><td>780</td></tr></tbody></table>',
+p1:'<div class="psg"><b>Bacaan</b>Mulai Januari, setiap pengadaan di atas Rp 500 juta wajib melalui lelang terbuka. Pengadaan di bawah nilai itu boleh melalui penunjukan langsung dengan persetujuan direktur terkait. Kebijakan ini bertujuan meningkatkan transparansi, meskipun beberapa manajer menilai lelang memperpanjang waktu pengadaan hingga tiga minggu.</div>',
+p2:'<div class="psg"><b>Bacaan</b>Survei keterlibatan karyawan tahun ini diikuti 1.200 dari 1.500 karyawan. Skor keterlibatan perusahaan naik dari 68 menjadi 72. Kenaikan terbesar terjadi di unit operasional, sementara unit penjualan menjadi satu-satunya unit yang skornya turun.</div>'
+};
+
+const TESTS=[
+{id:'num',name:'Penalaran numerik',kind:'Kognitif',min:12,draw:10,desc:'Hitungan bisnis, estimasi cepat, rasio, deret angka, dan membaca tabel data.',tip:'Kalkulator dan kertas coretan boleh dipakai. Beberapa soal memakai tabel; baca judul kolomnya dengan teliti.',qs:[
+{ctx:'t1',q:'Wilayah mana yang mencatat pertumbuhan penjualan tertinggi (dalam persen) dari 2024 ke 2025?',o:['Jawa','Sumatera','Kalimantan','Sulawesi'],a:2,x:'Kalimantan tumbuh (50 − 40) ÷ 40 = 25%. Jawa 15%, Sumatera 10%, Sulawesi turun 10%.'},
+{ctx:'t1',q:'Berapa persen pencapaian penjualan total 2025 terhadap total target 2025?',o:['96,5%','98,3%','101,8%','112,4%'],a:1,x:'Total penjualan 2025 = 281, total target = 145 + 63 + 45 + 33 = 286. 281 ÷ 286 = 98,3%. Angka 112,4% adalah pertumbuhan 2025 terhadap 2024.'},
+{ctx:'t1',q:'Berapa kontribusi Jawa terhadap total penjualan 2025?',o:['47,9%','48,0%','49,1%','50,6%'],a:2,x:'138 ÷ 281 = 49,1%. Angka 48,0% adalah kontribusi Jawa di 2024 (120 ÷ 250).'},
+{ctx:'t1',q:'Sulawesi ingin kembali ke angka penjualan 2024 pada tahun 2026. Berapa pertumbuhan minimum yang dibutuhkan dari angka 2025?',o:['9,1%','10,0%','11,1%','12,5%'],a:2,x:'Dari 27 ke 30 butuh kenaikan 3 ÷ 27 = 11,1%. Penurunan 10% tidak pulih dengan kenaikan 10% karena basisnya lebih kecil.'},
+{ctx:'t2',q:'Pada kuartal mana persentase tiket yang selesai dalam 24 jam paling tinggi?',o:['K1','K2','K3','K4'],a:2,x:'K1 80%, K2 85%, K3 3.960 ÷ 4.500 = 88%, K4 80%.'},
+{ctx:'t2',q:'Berapa biaya layanan per tiket masuk pada K4?',o:['Rp 120.000','Rp 130.000','Rp 144.000','Rp 162.500'],a:1,x:'Rp 780 juta ÷ 6.000 tiket = Rp 130.000. Rp 162.500 muncul jika dibagi tiket selesai, Rp 144.000 adalah angka K3.'},
+{ctx:'t2',q:'Berapa rata-rata biaya per tiket masuk untuk seluruh tahun 2025?',o:['Rp 130.000','Rp 139.900','Rp 141.000','Rp 150.000'],a:1,x:'Total biaya Rp 2.728 juta ÷ total tiket 19.500 = Rp 139.900. Rp 141.000 adalah rata-rata sederhana empat kuartal, yang mengabaikan perbedaan volume.'},
+{q:'Biaya operasional naik 20% pada tahun pertama, lalu turun 20% pada tahun kedua. Dibandingkan biaya awal, biaya sekarang…',o:['Sama dengan biaya awal','Lebih rendah 4%','Lebih tinggi 4%','Lebih rendah 2%'],a:1,x:'1,20 × 0,80 = 0,96, jadi biaya sekarang 4% lebih rendah dari biaya awal.'},
+{q:'Tim berisi 12 orang dijadwalkan menyelesaikan proyek dalam 30 hari. Setelah 10 hari, 4 orang dipindahkan ke proyek lain. Dengan produktivitas per orang yang sama, berapa total durasi proyek?',o:['35 hari','40 hari','45 hari','50 hari'],a:1,x:'Beban kerja 12 × 30 = 360 hari-orang. Setelah 10 hari tersisa 240 hari-orang untuk 8 orang, yaitu 30 hari lagi. Total 10 + 30 = 40 hari.'},
+{q:'Anggaran unit Rp 2,4 miliar: 35% untuk personel, 25% untuk teknologi, sisanya dibagi rata untuk pelatihan dan pemasaran. Berapa anggaran pelatihan?',o:['Rp 420 juta','Rp 480 juta','Rp 600 juta','Rp 960 juta'],a:1,x:'Sisa 100% − 35% − 25% = 40%, dibagi dua menjadi 20%. 20% × Rp 2,4 miliar = Rp 480 juta.'},
+{q:'Investasi otomasi Rp 800 juta menghemat biaya Rp 25 juta per bulan. Berapa periode pengembalian modalnya, tanpa memperhitungkan bunga?',o:['24 bulan','30 bulan','32 bulan','36 bulan'],a:2,x:'Rp 800 juta ÷ Rp 25 juta = 32 bulan.'},
+{q:'Unit Anda punya 240 karyawan di awal tahun dan 252 di akhir tahun. Selama setahun 36 orang keluar. Berapa tingkat turnover jika dihitung terhadap rata-rata jumlah karyawan?',o:['14,3%','14,6%','15,0%','20,0%'],a:1,x:'Rata-rata karyawan (240 + 252) ÷ 2 = 246. 36 ÷ 246 = 14,6%.'},
+{q:'Tanpa kalkulator, perkiraan terdekat dari 19,8% × Rp 4,96 miliar adalah…',o:['Rp 0,8 miliar','Rp 1,0 miliar','Rp 1,2 miliar','Rp 2,5 miliar'],a:1,x:'Bulatkan menjadi 20% × Rp 5 miliar = Rp 1 miliar. Nilai persisnya sekitar Rp 0,98 miliar.'},
+{q:'Angka berikutnya dari deret 2, 6, 12, 20, 30, … adalah',o:['40','42','44','48'],a:1,x:'Selisihnya naik 2 setiap langkah: 4, 6, 8, 10, lalu 12. Jadi 30 + 12 = 42.'},
+{q:'Rasio karyawan tetap dan kontrak di unit Anda 5 : 3, dengan total 96 orang. Jika 12 karyawan kontrak diangkat menjadi karyawan tetap, rasionya menjadi…',o:['2 : 1','3 : 1','5 : 2','4 : 1'],a:1,x:'Awalnya 60 tetap dan 36 kontrak. Setelah pengangkatan: 72 tetap dan 24 kontrak, atau 3 : 1.'},
+{q:'Kontrak USD 250.000 dianggarkan dengan kurs Rp 15.800. Saat pembayaran, kurs menjadi Rp 16.300. Berapa tambahan biaya dalam rupiah?',o:['Rp 12,5 juta','Rp 125 juta','Rp 250 juta','Rp 1,25 miliar'],a:1,x:'Selisih kurs Rp 500 × USD 250.000 = Rp 125.000.000.'}
+]},
+{id:'crit',name:'Berpikir kritis',kind:'Kognitif',min:12,draw:10,desc:'Silogisme, urutan dan susunan, sebab-akibat, asumsi, kekeliruan penalaran, dan menilai kekuatan argumen.',tip:'Jawab hanya berdasarkan informasi di soal, bukan pengetahuan atau pengalaman pribadi Anda.',qs:[
+{q:'Semua manajer senior di Divisi A telah mengikuti program kepemimpinan. Sebagian peserta program kepemimpinan berasal dari Divisi B. Rina adalah manajer senior di Divisi A. Pernyataan mana yang pasti benar?',o:['Rina berasal dari Divisi B','Rina telah mengikuti program kepemimpinan','Semua peserta program kepemimpinan adalah manajer senior','Tidak ada peserta dari Divisi B yang menjadi manajer senior'],a:1,x:'Rina termasuk "semua manajer senior di Divisi A", jadi pasti telah mengikuti program. Pernyataan lain tidak didukung premis.'},
+{q:'Jika proyek disetujui direksi, anggaran akan dicairkan pada bulan Maret. Ternyata anggaran tidak dicairkan pada bulan Maret. Kesimpulan yang sah adalah…',o:['Proyek disetujui tetapi pencairannya tertunda','Proyek tidak disetujui direksi','Anggaran akan dicairkan pada bulan April','Tidak ada kesimpulan yang dapat ditarik'],a:1,x:'Pola "jika P maka Q; bukan Q" menghasilkan "bukan P" (modus tollens). Jadi proyek tidak disetujui.'},
+{q:'Setiap cabang yang menerapkan sistem antrean baru mengalami penurunan keluhan. Cabang Medan mengalami penurunan keluhan. Kesimpulan yang paling tepat adalah…',o:['Cabang Medan menerapkan sistem antrean baru','Cabang Medan tidak menerapkan sistem antrean baru','Belum dapat dipastikan apakah Cabang Medan menerapkan sistem antrean baru','Sistem antrean baru adalah satu-satunya penyebab turunnya keluhan'],a:2,x:'Pernyataan hanya berlaku satu arah: menerapkan sistem, maka keluhan turun. Keluhan bisa turun karena sebab lain, jadi kebalikannya tidak dapat disimpulkan.'},
+{q:'"Sejak kebijakan kerja hybrid diluncurkan, produktivitas tim naik 12%. Jadi kerja hybrid meningkatkan produktivitas." Pernyataan mana yang paling melemahkan argumen ini?',o:['Sebagian besar karyawan menyukai kerja hybrid','Pada periode yang sama perusahaan mengganti sistem ERP sehingga proses persetujuan jauh lebih cepat','Perusahaan pesaing juga menerapkan kerja hybrid','Produktivitas diukur dari output per karyawan'],a:1,x:'Penggantian ERP adalah penjelasan alternatif atas kenaikan produktivitas, sehingga hubungan sebab-akibat yang diklaim menjadi lemah.'},
+{q:'"Kita harus menaikkan harga jual 10% karena biaya bahan baku naik 10%." Asumsi apa yang mendasari argumen ini?',o:['Pesaing akan menurunkan harga mereka','Kenaikan harga tidak akan menurunkan volume penjualan secara berarti','Biaya bahan baku akan turun tahun depan','Margin saat ini sudah terlalu tinggi'],a:1,x:'Menaikkan harga untuk menjaga margin hanya masuk akal bila volume tidak anjlok. Pilihan lain justru bertentangan atau tidak terkait.'},
+{q:'Angka berikutnya dari deret 3, 7, 15, 31, … adalah',o:['47','55','62','63'],a:3,x:'Setiap angka = angka sebelumnya × 2 + 1. Jadi 31 × 2 + 1 = 63.'},
+{q:'Lima proyek A, B, C, D, dan E dikerjakan berurutan satu per satu. C dikerjakan sebelum A. B dikerjakan tepat setelah D. E dikerjakan terakhir. A dan D tidak dikerjakan pertama. Proyek mana yang pasti dikerjakan pertama?',o:['A','B','C','D'],a:2,x:'A dan D tidak bisa pertama, B harus tepat setelah D sehingga juga tidak bisa pertama, dan E terakhir. Tersisa C.'},
+{q:'Survei internal: 80% karyawan yang mengikuti pelatihan sukarela merasa puas bekerja, sedangkan di antara yang tidak ikut hanya 60%. Kesimpulan yang paling dapat dipertanggungjawabkan adalah…',o:['Pelatihan meningkatkan kepuasan kerja sebesar 20 poin','Jika pelatihan diwajibkan, 80% karyawan akan puas','Data belum cukup untuk menyimpulkan pelatihan menyebabkan kepuasan, karena karyawan yang sudah lebih terlibat mungkin lebih memilih ikut','Karyawan yang tidak puas menolak mengikuti pelatihan'],a:2,x:'Karena pelatihan sukarela, ada bias seleksi. Korelasi belum membuktikan sebab-akibat.'},
+{q:'Tidak ada proyek berisiko tinggi yang disetujui tanpa kajian hukum. Proyek X disetujui tanpa kajian hukum. Kesimpulan yang sah adalah…',o:['Proyek X berisiko tinggi','Proyek X bukan proyek berisiko tinggi','Proyek X melanggar prosedur','Tidak ada kesimpulan yang dapat ditarik'],a:1,x:'Jika X berisiko tinggi, X tidak mungkin disetujui tanpa kajian hukum. Karena X disetujui tanpa kajian, X pasti bukan proyek berisiko tinggi.'},
+{q:'Sebagian auditor adalah akuntan bersertifikat. Semua akuntan bersertifikat wajib mengikuti pelatihan etika tahunan. Pernyataan mana yang pasti benar?',o:['Semua auditor wajib mengikuti pelatihan etika tahunan','Sebagian auditor wajib mengikuti pelatihan etika tahunan','Semua peserta pelatihan etika adalah auditor','Semua auditor adalah akuntan bersertifikat'],a:1,x:'Auditor yang bersertifikat (sebagian) termasuk kelompok yang wajib ikut pelatihan. Tidak ada informasi tentang auditor lainnya.'},
+{q:'Empat manajer, yaitu Ani, Bayu, Citra, dan Dedi, presentasi berurutan. Bayu tampil setelah Ani. Citra tidak tampil pertama atau terakhir. Dedi tampil tepat sebelum Citra. Siapa yang pasti tampil terakhir?',o:['Ani','Bayu','Citra','Dedi'],a:1,x:'Hanya dua urutan yang mungkin: Dedi, Citra, Ani, Bayu atau Ani, Dedi, Citra, Bayu. Pada keduanya Bayu tampil terakhir.'},
+{q:'"Cabang dengan jam pelatihan terbanyak juga punya penjualan tertinggi, jadi pelatihan menaikkan penjualan." Informasi mana yang paling memperkuat kesimpulan ini?',o:['Cabang dengan penjualan tinggi mendapat anggaran pelatihan lebih besar','Dalam uji coba, cabang yang dipilih secara acak untuk pelatihan tambahan mencatat kenaikan penjualan dibanding cabang serupa yang tidak dipilih','Karyawan menilai pelatihan bermanfaat','Pelatihan diselenggarakan di kantor pusat'],a:1,x:'Uji coba acak dengan pembanding menyingkirkan penjelasan lain. Pilihan pertama justru menunjukkan sebab terbalik: penjualan tinggi yang mendatangkan pelatihan.'},
+{q:'Direktur pemasaran berkata, "Usulan efisiensi dari tim TI tidak perlu dibahas, karena mereka tidak paham bisnis." Kekeliruan penalaran utamanya adalah…',o:['Menarik kesimpulan umum dari satu contoh','Menolak usulan karena sumbernya, bukan karena isinya','Menganggap satu langkah kecil pasti memicu rangkaian akibat buruk','Tidak ada kekeliruan penalaran'],a:1,x:'Ini serangan terhadap pihak yang mengusulkan (ad hominem). Nilai sebuah usulan harus dinilai dari isinya.'},
+{q:'Sejak gudang regional dibuka, waktu pengiriman ke Sumatera turun dari 5 hari menjadi 2 hari, sementara biaya logistik per paket naik 8%. Pernyataan mana yang didukung informasi tersebut?',o:['Pengiriman ke Sumatera kini lebih cepat tetapi lebih mahal per paket dibanding sebelum gudang dibuka','Pelanggan di Sumatera kini lebih puas','Gudang regional tidak menguntungkan','Total biaya logistik naik 8%'],a:0,x:'Hanya pilihan pertama yang langsung dinyatakan data. Total biaya bergantung pada volume, sedangkan kepuasan dan keuntungan tidak disebut.'},
+{q:'Promosi hanya diberikan kepada karyawan yang lulus asesmen. Rudi lulus asesmen. Kesimpulan yang sah adalah…',o:['Rudi pasti dipromosikan','Rudi tidak dipromosikan','Belum dapat dipastikan apakah Rudi dipromosikan','Semua karyawan yang lulus asesmen dipromosikan'],a:2,x:'"Hanya jika lulus" berarti lulus adalah syarat perlu, bukan syarat cukup. Lulus tidak menjamin promosi.'},
+{q:'Huruf berikutnya dari deret A, C, F, J, O, … adalah',o:['S','T','U','V'],a:2,x:'Lompatannya bertambah satu setiap langkah: +2, +3, +4, +5, lalu +6. O (huruf ke-15) + 6 = U (huruf ke-21).'}
+]},
+{id:'verb',name:'Penalaran verbal',kind:'Kognitif',min:10,draw:8,desc:'Analogi, makna kata, dan menarik kesimpulan dari bacaan singkat dengan pilihan benar, salah, atau tidak dapat dipastikan.',tip:'Untuk soal bacaan, "Tidak dapat dipastikan" berarti bacaan tidak memberi cukup informasi. Jangan memakai pengetahuan di luar bacaan.',qs:[
+{q:'Termometer : suhu = barometer : …',o:['Kelembapan','Tekanan udara','Kecepatan angin','Curah hujan'],a:1,x:'Termometer mengukur suhu; barometer mengukur tekanan udara.'},
+{q:'Auditor : laporan keuangan = editor : …',o:['Penerbit','Naskah','Penulis','Percetakan'],a:1,x:'Auditor memeriksa laporan keuangan; editor memeriksa naskah.'},
+{q:'Kata yang paling dekat maknanya dengan "akuntabel" adalah…',o:['Dapat dihitung','Dapat dimintai pertanggungjawaban','Dapat dipercaya sepenuhnya','Dapat diakses publik'],a:1,x:'Akuntabel berarti dapat dimintai pertanggungjawaban atas keputusan dan hasilnya.'},
+{q:'Lawan kata yang paling tepat untuk "ekspansi" adalah…',o:['Akuisisi','Kontraksi','Stagnasi','Inflasi'],a:1,x:'Ekspansi berarti perluasan; kontraksi berarti penyusutan. Stagnasi berarti tidak bergerak, bukan kebalikan.'},
+{q:'Kata mana yang tidak termasuk kelompoknya?',o:['Aset','Liabilitas','Ekuitas','Pendapatan'],a:3,x:'Aset, liabilitas, dan ekuitas adalah unsur neraca. Pendapatan masuk laporan laba rugi.'},
+{ctx:'p1',fix:1,q:'Pengadaan senilai Rp 300 juta boleh dilakukan tanpa lelang terbuka.',o:TFC,a:0,x:'Pengadaan di bawah Rp 500 juta boleh melalui penunjukan langsung dengan persetujuan direktur.'},
+{ctx:'p1',fix:1,q:'Kebijakan baru terbukti meningkatkan transparansi pengadaan.',o:TFC,a:2,x:'Bacaan hanya menyebut tujuan kebijakan, bukan hasilnya.'},
+{ctx:'p1',fix:1,q:'Pengadaan senilai Rp 750 juta dapat dilakukan melalui penunjukan langsung jika disetujui direktur.',o:TFC,a:1,x:'Di atas Rp 500 juta wajib lelang terbuka. Persetujuan direktur hanya berlaku di bawah nilai itu.'},
+{ctx:'p2',fix:1,q:'Tingkat partisipasi survei tahun ini adalah 80%.',o:TFC,a:0,x:'1.200 ÷ 1.500 = 80%.'},
+{ctx:'p2',fix:1,q:'Skor keterlibatan unit penjualan lebih rendah daripada unit operasional.',o:TFC,a:2,x:'Bacaan hanya menyebut arah perubahan skor, bukan skor masing-masing unit.'},
+{ctx:'p2',fix:1,q:'Tidak ada unit selain penjualan yang skor keterlibatannya turun.',o:TFC,a:0,x:'Penjualan disebut sebagai "satu-satunya unit yang skornya turun".'},
+{q:'Kalimat mana yang paling efektif untuk email singkat kepada direksi?',o:['Dengan hormat, bersama ini kami bermaksud untuk menyampaikan bahwa proyek mengalami keterlambatan.','Proyek X terlambat dua minggu karena pemasok terlambat mengirim; kami mengusulkan tanggal peluncuran baru 15 Maret.','Ada sedikit kendala di proyek, nanti kami kabari lagi.','Sehubungan dengan hal tersebut di atas maka dapat kami sampaikan bahwa proyek kemungkinan akan terlambat.'],a:1,x:'Kalimat yang efektif memuat fakta, penyebab, dan usulan tindak lanjut tanpa basa-basi.'}
+]},
+{id:'atd',name:'Ketelitian',kind:'Kognitif',min:8,draw:8,desc:'Membandingkan data, menemukan selisih kecil, memeriksa hitungan dan konsistensi dokumen, serta mengikuti instruksi.',tip:'Waktunya ketat. Periksa angka per angka dan huruf per huruf.',qs:[
+{q:'Berapa banyak perbedaan antara data asli dan salinannya?'+cmp('INV/2025/07/0418, PT Sinar Abadi Jaya, Rp 48.750.000, 14/07/2025','INV/2025/07/0481, PT Sinar Abadi Jaya, Rp 48.570.000, 14/07/2025'),o:['0','1','2','3'],a:2,x:'Nomor faktur 0418 menjadi 0481, dan nilai 48.750.000 menjadi 48.570.000.'},
+{q:'Bagian mana yang berbeda?'+cmp('Kurniawati Setyaningrum, NIP 198703152010122004','Kurniawati Setyaningrum, NIP 198703152010212004'),o:['Keduanya identik','Hanya nama','Hanya NIP','Nama dan NIP'],a:2,x:'Nama sama persis. Pada NIP, "2010122004" tertulis "2010212004".'},
+{q:'Manakah yang sama persis dengan alamat berikut?'+cmp('Jl. Gatot Subroto Kav. 52-53, Jakarta 12950','','Alamat',' ').replace(/<div><small> <\/small><\/div>/,''),o:['Jl. Gatot Subroto Kav. 52-53, Jakarta 12950','Jl. Gatot Subroto Kav. 53-52, Jakarta 12950','Jl. Gatot Soebroto Kav. 52-53, Jakarta 12950','Jl. Gatot Subroto Kav. 52-53, Jakarta 12590'],a:0,x:'Pilihan lain menukar nomor kavling, mengubah ejaan Subroto, atau menukar kode pos.'},
+{q:'Berapa kali huruf "a" (huruf kecil) muncul dalam kalimat berikut?'+cmp('Rapat anggaran tahunan diadakan pada akhir bulan.','','Kalimat',' ').replace(/<div><small> <\/small><\/div>/,''),o:['12','13','14','15'],a:2,x:'Rapat 2, anggaran 3, tahunan 2, diadakan 3, pada 2, akhir 1, bulan 1. Totalnya 14.'},
+{q:'Rekap peserta pelatihan: Keuangan 12, SDM 8, Operasional 25, Pemasaran 15. Total tertulis 62. Pernyataan yang benar adalah…',o:['Total sudah benar','Total tertulis lebih 2 dari jumlah sebenarnya','Total tertulis kurang 2 dari jumlah sebenarnya','Total tertulis lebih 12 dari jumlah sebenarnya'],a:1,x:'12 + 8 + 25 + 15 = 60, jadi total 62 kelebihan 2.'},
+{q:'Temukan inkonsistensi dalam memo berikut.'+cmp('Rapat evaluasi dijadwalkan Kamis, 12 Juni 2025 pukul 14.00. Mohon kehadiran seluruh kepala unit pada hari Rabu tersebut.','','Memo',' ').replace(/<div><small> <\/small><\/div>/,''),o:['Tanggal tidak sesuai dengan kalender','Hari ditulis Kamis lalu Rabu','Jam rapat tidak dicantumkan','Tidak ada inkonsistensi'],a:1,x:'12 Juni 2025 memang hari Kamis, tetapi kalimat berikutnya menyebut "hari Rabu tersebut".'},
+{q:'Angka mana yang ada di Daftar A tetapi tidak ada di Daftar B?'+cmp('4831, 5102, 7764, 9023, 6618','6618, 9023, 4813, 7764, 5102','Daftar A','Daftar B'),o:['4831','5102','7764','6618'],a:0,x:'Daftar B memuat 4813, bukan 4831.'},
+{q:'Kode diskon dibentuk dari tiga huruf pertama nama kota (huruf kapital), lalu bulan dua digit, lalu dua digit terakhir tahun. Kode untuk Bandung, Maret 2026 adalah…',o:['BAN0326','BAN326','BDG0326','BAN2603'],a:0,x:'BAN (Bandung) + 03 (Maret) + 26 (2026) = BAN0326.'},
+{q:'Manakah alamat email yang berbeda dari tiga lainnya?',o:['keuangan.regional3@ptmaju.co.id','keuangan.regional3@ptmaju.com.id','keuangan.regional3@ptmaju.co.id ','keuangan.regional3@ptmaju.co.id  '],a:1,x:'Tiga alamat berakhiran .co.id, satu berakhiran .com.id.'},
+{q:'Periksa faktur berikut. Bagian mana yang salah?'+cmp('3 unit × Rp 1.250.000 = Rp 3.750.000<br>2 unit × Rp 875.000 = Rp 1.570.000<br>Total = Rp 5.320.000','','Faktur',' ').replace(/<div><small> <\/small><\/div>/,''),o:['Baris pertama salah hitung','Baris kedua salah hitung','Total salah dijumlahkan','Semua sudah benar'],a:1,x:'2 × Rp 875.000 = Rp 1.750.000, bukan Rp 1.570.000. Totalnya konsisten dengan baris yang salah; total yang benar Rp 5.500.000.'}
+]},
+{id:'lead',name:'Kepemimpinan & manajemen orang',kind:'Situational judgment',min:12,draw:10,desc:'Situasi nyata memimpin tim: delegasi, umpan balik, konflik, perubahan, integritas, dan krisis. Mengacu pada model kepemimpinan situasional.',tip:'Pilih tindakan yang paling efektif, bukan yang paling sering Anda lakukan.',qs:[
+{c:'Mengarahkan',q:'Dimas baru tiga minggu bergabung, sangat antusias, dan diminta menyiapkan laporan anggaran kuartalan untuk pertama kalinya. Tenggatnya dua minggu lagi. Apa langkah terbaik Anda?',o:['Serahkan sepenuhnya agar ia belajar mandiri, lalu tinjau hasil akhirnya','Beri instruksi langkah demi langkah dan contoh laporan sebelumnya, lalu jadwalkan beberapa kali cek progres sebelum tenggat','Kerjakan sendiri laporannya dan minta Dimas mengamati','Minta Dimas bertanya kepada rekan kerja jika mengalami kesulitan'],a:1,x:'Antusias tetapi belum berpengalaman membutuhkan gaya mengarahkan: instruksi jelas dan pemantauan dekat. Mengerjakan sendiri menghambat pengembangan; melepas sepenuhnya terlalu berisiko.'},
+{c:'Delegasi',q:'Sari, analis senior, telah lima tahun menangani analisis harga dan konsisten menghasilkan rekomendasi berkualitas. Ada permintaan analisis harga untuk produk baru. Apa yang sebaiknya Anda lakukan?',o:['Delegasikan penuh: sepakati hasil yang diharapkan dan tenggatnya, lalu beri Sari keleluasaan menentukan caranya','Susun kerangka analisis untuk Sari agar hasilnya sesuai harapan Anda','Minta Sari melaporkan progres setiap hari','Berikan tugas ini ke dua analis junior agar Sari fokus ke pekerjaan lain'],a:0,x:'Orang yang kompeten dan berkomitmen tinggi paling efektif dipimpin dengan gaya mendelegasikan. Pengawasan ketat justru menurunkan motivasinya.'},
+{c:'Mendukung',q:'Budi, supervisor berpengalaman, menjadi pasif dan jarang berpendapat di rapat sejak timnya digabung dengan unit lain. Kinerjanya masih memenuhi standar. Apa langkah terbaik Anda?',o:['Biarkan saja karena kinerjanya masih memenuhi standar','Ingatkan Budi secara tertulis bahwa keaktifan di rapat termasuk penilaian kinerja','Ajak Budi bicara empat mata, dengarkan kekhawatirannya soal penggabungan, dan libatkan ia dalam keputusan integrasi tim','Pindahkan Budi ke proyek baru agar suasananya berganti'],a:2,x:'Mampu tetapi motivasinya turun membutuhkan gaya mendukung: dengarkan, libatkan dalam keputusan, dan bangun kembali rasa memiliki.'},
+{c:'Manajemen konflik',q:'Dua manajer di bawah Anda, Andi (operasional) dan Lia (pemasaran), saling eskalasi lewat email soal alokasi tim analis, dengan Anda di cc. Apa langkah paling efektif?',o:['Bagi tim analis 50:50 agar adil dan konflik selesai','Pertemukan keduanya, minta masing-masing memaparkan kebutuhan beserta dampaknya ke target unit, cari solusi bersama, dan putuskan sendiri jika tetap buntu','Balas email dan minta keduanya menyelesaikan sendiri tanpa melibatkan Anda','Teruskan ke HR karena ini masalah hubungan antarpribadi'],a:1,x:'Konflik sumber daya diselesaikan dengan kriteria objektif dan tujuan bersama. Manajer senior memfasilitasi dulu, lalu memutuskan bila perlu. Membagi rata mengabaikan prioritas bisnis.'},
+{c:'Umpan balik',q:'Rudi adalah penjual terbaik tim, tetapi beberapa rekan mengeluh ia sering merendahkan mereka di depan orang lain. Apa yang sebaiknya Anda lakukan?',o:['Abaikan karena kontribusi Rudi terhadap target sangat besar','Bahas kejadian ini di rapat tim agar semua orang belajar','Segera beri umpan balik empat mata: sebutkan perilaku spesifik dan dampaknya, sepakati perubahan, lalu pantau','Tunggu penilaian kinerja akhir tahun agar umpan baliknya lebih lengkap'],a:2,x:'Umpan balik efektif bersifat segera, spesifik, empat mata, dan berfokus pada perilaku serta dampaknya. Membiarkan perilaku buruk bintang tim merusak budaya dan retensi.'},
+{c:'Komunikasi',q:'Direksi meminta unit Anda memangkas biaya 15% tahun depan. Kabar ini bocor dan tim cemas akan ada PHK, padahal rincian keputusannya belum final. Apa yang Anda lakukan?',o:['Diam dulu sampai semua keputusan final agar tidak salah informasi','Yakinkan tim bahwa tidak akan ada PHK supaya mereka tenang','Sampaikan terbuka apa yang sudah dan belum diketahui, ajak tim mengusulkan peluang efisiensi, dan janjikan kabar terbaru secara berkala','Minta setiap anggota tim menyiapkan rencana karier cadangan'],a:2,x:'Dalam ketidakpastian, transparansi atas hal yang diketahui dan belum diketahui menjaga kepercayaan. Menjanjikan hal yang belum pasti merusak kredibilitas.'},
+{c:'Akuntabilitas',q:'Keputusan Anda menunda peluncuran fitur ternyata keliru: pesaing meluncur lebih dulu dan target kuartal meleset 8%. Apa respons terbaik?',o:['Jelaskan ke direksi bahwa keputusan itu diambil berdasarkan masukan tim','Akui kesalahan kepada atasan dan tim, paparkan dampaknya, ajukan rencana pemulihan, dan bagikan pelajarannya','Fokus pada rencana kuartal berikutnya tanpa membahas kuartal lalu','Tunggu sampai ada yang bertanya sebelum membahasnya'],a:1,x:'Akuntabilitas pemimpin senior berarti memiliki keputusannya sendiri, tidak melempar ke tim, lalu bergerak ke solusi dan pembelajaran.'},
+{c:'Retensi talenta',q:'Nadia, calon penerus Anda, mengaku mendapat tawaran dari pesaing dengan gaji 25% lebih tinggi. Apa langkah pertama terbaik?',o:['Langsung ajukan kenaikan gaji yang menyamai tawaran itu','Ajak Nadia berdiskusi tentang aspirasi kariernya dan apa yang membuat tawaran itu menarik, lalu susun jalur pengembangan yang realistis','Katakan bahwa keputusan ada di tangannya dan Anda akan menghormatinya','Mulai mencari pengganti untuk berjaga-jaga'],a:1,x:'Gaji jarang menjadi satu-satunya alasan. Memahami motivasinya lebih dulu memungkinkan tawaran retensi yang tepat; tawaran balik gaji yang spontan sering hanya menunda kepergian.'},
+{c:'Prioritas & delegasi',q:'Anda baru dipromosikan, tetapi masih mengerjakan banyak tugas teknis lama sehingga rapat strategis sering tertunda. Apa langkah terbaik?',o:['Lembur agar semua tugas lama dan baru tetap Anda tangani','Petakan tugas lama, delegasikan ke anggota tim yang siap dengan arahan dan titik cek yang jelas, lalu fokus pada peran strategis','Tolak sebagian undangan rapat strategis sampai tugas teknis selesai','Serahkan semua tugas teknis ke tim sekaligus tanpa penjelasan agar mereka cepat mandiri'],a:1,x:'Peran senior menuntut pergeseran dari mengerjakan ke memastikan pekerjaan berjalan. Delegasi yang baik disesuaikan dengan kesiapan orangnya dan tetap punya titik kontrol.'},
+{c:'Manajemen perubahan',q:'Tim Anda menolak SOP baru karena dianggap menambah pekerjaan. SOP ini wajib berlaku kuartal depan. Apa langkah paling efektif?',o:['Terapkan langsung dan beri sanksi bagi yang tidak patuh','Jelaskan alasan dan manfaat SOP, dengarkan keberatan spesifik, uji coba di satu tim lalu sesuaikan, dan tetapkan tenggat penerapan penuh','Tunda SOP sampai tim siap menerimanya','Terapkan hanya untuk anggota tim yang bersedia'],a:1,x:'Resistensi turun bila orang memahami alasannya dan dilibatkan. Uji coba memberi ruang perbaikan tanpa mengorbankan tenggat wajib.'},
+{c:'Manajemen kinerja',q:'Kinerja Wawan turun tajam dalam dua bulan terakhir, padahal sebelumnya selalu baik. Apa langkah pertama terbaik?',o:['Langsung berikan surat peringatan agar ia sadar','Ajak bicara empat mata, tanyakan penyebabnya, lalu sepakati rencana perbaikan dengan target jelas dan dukungan yang dibutuhkan','Tunggu satu bulan lagi, mungkin kinerjanya pulih sendiri','Alihkan tugas pentingnya ke rekan lain tanpa memberi tahu'],a:1,x:'Penurunan mendadak pada orang yang biasanya baik sering punya penyebab tertentu. Pahami dulu, lalu buat rencana perbaikan yang terukur.'},
+{c:'Inklusi',q:'Dalam rapat mingguan, dua anggota senior selalu mendominasi diskusi, sementara anggota junior jarang bicara. Apa yang sebaiknya Anda lakukan?',o:['Tegur kedua anggota senior di depan rapat','Ubah format rapat: kirim agenda lebih awal, minta masukan secara bergiliran, dan undang pendapat anggota junior secara langsung','Biarkan karena anggota senior memang lebih berpengalaman','Adakan rapat terpisah khusus anggota junior'],a:1,x:'Format rapat yang terstruktur memberi ruang bagi semua suara tanpa mempermalukan siapa pun dan tanpa memecah tim.'},
+{c:'Integritas',q:'Atasan Anda meminta laporan kinerja kuartal "dipoles" dengan mencatat pendapatan bulan depan ke kuartal ini. Apa respons terbaik?',o:['Ikuti permintaan karena itu instruksi atasan','Ikuti sebagian, misalnya hanya memindahkan setengahnya','Tolak dengan sopan, jelaskan risiko kepatuhan, tawarkan cara jujur menyajikan konteks kinerja, dan gunakan jalur pelaporan resmi bila tetap dipaksa','Langsung sampaikan ke pihak luar perusahaan'],a:2,x:'Integritas laporan tidak bisa ditawar. Menolak secara profesional sambil menawarkan alternatif yang sah adalah langkah pertama; jalur resmi internal dipakai bila tekanan berlanjut.'},
+{c:'Apresiasi',q:'Proyek besar selesai berkat kerja keras tim Anda, dan direksi memuji Anda secara pribadi di forum manajemen. Apa yang sebaiknya Anda lakukan?',o:['Terima pujian itu karena Anda yang memimpin proyek','Sebutkan kontribusi anggota tim secara spesifik di forum itu, lalu sampaikan apresiasi langsung kepada tim','Ucapkan terima kasih kepada tim lewat email singkat saja','Usulkan bonus untuk diri sendiri terlebih dahulu'],a:1,x:'Pemimpin yang mengangkat kontribusi tim di depan pimpinan membangun kepercayaan dan motivasi.'},
+{c:'Pengaruh lintas fungsi',q:'Anda memimpin proyek lintas divisi, tetapi anggota dari divisi lain tidak melapor kepada Anda dan sering absen rapat. Apa langkah paling efektif?',o:['Laporkan ketidakhadiran mereka ke direksi','Sepakati dengan atasan mereka soal alokasi waktu dan peran di proyek, serta tunjukkan manfaat proyek bagi divisi mereka','Kerjakan proyek dengan tim Anda sendiri saja','Kirim email teguran kepada anggota yang absen'],a:1,x:'Tanpa wewenang formal, pengaruh dibangun lewat kesepakatan dengan atasan mereka dan kepentingan bersama.'},
+{c:'Manajemen krisis',q:'Sistem layanan pelanggan mati tiga jam di jam sibuk dan keluhan ramai di media sosial. Apa langkah terbaik Anda sebagai pemimpin unit?',o:['Tunggu sistem pulih, baru menyampaikan informasi ke publik','Pastikan tim teknis fokus pada pemulihan, tunjuk satu juru bicara untuk kabar berkala kepada pelanggan, lalu lakukan analisis akar masalah setelah pulih','Minta seluruh staf menjawab keluhan satu per satu tanpa koordinasi','Cari dulu siapa yang bertanggung jawab atas gangguan'],a:1,x:'Dalam krisis: pulihkan layanan, komunikasikan satu suara secara berkala, lalu belajar dari akar masalah. Mencari kambing hitam di tengah krisis memperlambat pemulihan.'}
+]},
+{id:'biz',name:'Penilaian bisnis & strategi',kind:'Business judgment',min:12,draw:8,desc:'Keputusan bisnis level senior: biaya total, titik impas, ROI, margin, sunk cost, prioritas, risiko, dan pemangku kepentingan.',tip:'Beberapa soal butuh hitungan singkat. Pilih jawaban yang paling bisa Anda pertanggungjawabkan di depan direksi.',qs:[
+{q:'Dua vendor sistem memiliki fitur setara. Vendor A: lisensi Rp 500 juta sekali bayar plus pemeliharaan Rp 50 juta per tahun. Vendor B: langganan Rp 160 juta per tahun. Untuk horizon 5 tahun tanpa diskonto, mana yang lebih hemat?',o:['Vendor A, lebih hemat Rp 50 juta','Vendor B, lebih hemat Rp 50 juta','Biaya keduanya sama','Vendor A, lebih hemat Rp 300 juta'],a:0,x:'A = 500 + 5 × 50 = Rp 750 juta. B = 5 × 160 = Rp 800 juta. A lebih hemat Rp 50 juta. Angka Rp 300 juta muncul jika biaya pemeliharaan terlupa.'},
+{q:'Pendapatan unit Anda naik 8% tahun ini, tetapi pangsa pasarnya turun dari 20% menjadi 18%. Berapa kira-kira pertumbuhan pasar secara keseluruhan?',o:['8%','10%','12%','20%'],a:3,x:'Ukuran pasar = pendapatan ÷ pangsa. Sebelumnya 1 ÷ 0,20 = 5, sekarang 1,08 ÷ 0,18 = 6. Pasar tumbuh 20%, jauh di atas unit Anda.'},
+{q:'Proyek transformasi digital terlambat 4 bulan, sudah menyerap 70% anggaran, tetapi baru 40% ruang lingkup yang selesai. Sponsor ingin lanjut “karena sudah terlanjur keluar banyak”. Apa rekomendasi terbaik Anda?',o:['Lanjutkan sesuai rencana karena biaya yang sudah keluar akan sia-sia jika berhenti','Hentikan segera untuk mencegah kerugian yang lebih besar','Evaluasi ulang berdasarkan biaya yang masih dibutuhkan dan manfaat ke depan, lalu lanjutkan, ubah lingkup, atau hentikan sesuai hasilnya','Tambah anggaran 30% agar proyek bisa selesai'],a:2,x:'Biaya yang sudah keluar (sunk cost) tidak relevan untuk keputusan. Yang menentukan adalah biaya tambahan dibandingkan manfaat yang masih bisa diraih.'},
+{q:'Margin kontribusi produk Anda 30% dari harga jual. Jika harga diturunkan 10%, berapa kenaikan volume minimum agar total margin kontribusi tidak turun?',o:['10%','30%','33%','50%'],a:3,x:'Misal harga 100, biaya variabel 70, margin 30. Harga baru 90 sehingga margin per unit 20. Volume harus 30 ÷ 20 = 1,5 kali, atau naik 50%.'},
+{q:'Inisiatif lintas divisi Anda butuh persetujuan komite, dan seorang kepala divisi yang berpengaruh terlihat skeptis. Apa langkah terbaik sebelum rapat komite?',o:['Bawa data selengkap mungkin ke rapat untuk membantah keberatannya','Temui beliau secara pribadi, pahami kekhawatiran dan kepentingan divisinya, lalu sesuaikan proposal bila masuk akal','Minta direktur Anda menekan kepala divisi tersebut','Tunda inisiatif sampai beliau berubah pikiran'],a:1,x:'Dukungan pemangku kepentingan dibangun sebelum forum formal, dengan memahami kepentingannya. Membantah di depan forum cenderung memperkeras penolakan.'},
+{q:'Satu pemasok menyuplai 70% komponen kritis Anda. Kinerjanya baik, tetapi ada kabar ia sedang kesulitan keuangan. Apa langkah paling tepat?',o:['Tidak perlu bertindak selama pengiriman masih lancar','Segera putus kontrak dan pindah ke pemasok lain','Tambah stok pengaman, mulai kualifikasi pemasok kedua secara bertahap, dan pantau kondisi pemasok','Minta pemasok menurunkan harga sebagai kompensasi risiko'],a:2,x:'Risiko konsentrasi dikelola bertahap: mitigasi jangka pendek lewat stok pengaman dan diversifikasi, tanpa memutus pemasok yang masih berkinerja baik.'},
+{q:'Tim penjualan Anda mencapai 105% target pendapatan, tetapi rata-rata diskon naik dari 5% menjadi 18%. Kesimpulan yang paling tepat adalah…',o:['Kinerjanya sangat baik, beri bonus penuh sesuai skema','Kualitas pendapatan menurun; tinjau kebijakan diskon dan skema insentif yang hanya berbasis pendapatan','Diskon tinggi wajar karena pasar sedang lesu','Turunkan target pendapatan tahun depan'],a:1,x:'Pendapatan naik sementara diskon melonjak berarti margin tergerus. Insentif yang hanya berbasis pendapatan mendorong diskon, jadi margin perlu masuk ke skema.'},
+{q:'Biaya tetap lini produk Rp 600 juta per tahun. Harga jual Rp 200.000 per unit dan biaya variabel Rp 120.000 per unit. Berapa volume titik impasnya?',o:['3.000 unit','5.000 unit','7.500 unit','12.000 unit'],a:2,x:'Margin kontribusi per unit Rp 80.000. Rp 600 juta ÷ Rp 80.000 = 7.500 unit.'},
+{q:'Proyek B membutuhkan investasi Rp 400 juta dan menghasilkan laba Rp 150 juta per tahun selama 5 tahun. Berapa ROI sederhana selama 5 tahun (laba bersih ÷ investasi)?',o:['37,5%','50%','87,5%','187,5%'],a:2,x:'Total laba 5 × 150 = Rp 750 juta. Laba bersih 750 − 400 = Rp 350 juta. 350 ÷ 400 = 87,5%.'},
+{q:'Unit Anda menjual produk berlangganan dan ingin mengukur loyalitas pelanggan. Indikator mana yang paling tepat?',o:['Jumlah panggilan masuk ke pusat layanan','Tingkat retensi atau churn pelanggan','Rata-rata durasi panggilan','Jumlah pengikut media sosial'],a:1,x:'Pada model berlangganan, loyalitas paling langsung terlihat dari berapa banyak pelanggan yang bertahan atau berhenti.'},
+{q:'Biaya produksi internal sebuah komponen Rp 80.000 per unit: Rp 50.000 biaya variabel dan Rp 30.000 alokasi biaya tetap yang tetap ada walau produksi dihentikan. Pemasok menawarkan Rp 65.000 per unit. Secara finansial jangka pendek, keputusan yang tepat adalah…',o:['Beli dari pemasok, hemat Rp 15.000 per unit','Tetap produksi sendiri, karena biaya yang bisa dihindari hanya Rp 50.000 per unit','Keduanya sama saja','Beli dari pemasok, hemat Rp 30.000 per unit'],a:1,x:'Biaya tetap Rp 30.000 tetap muncul apa pun keputusannya. Yang dibandingkan adalah Rp 50.000 (produksi) dengan Rp 65.000 (beli), jadi produksi sendiri lebih murah Rp 15.000 per unit.'},
+{q:'Empat inisiatif dengan perkiraan dampak dan usaha: A dampak tinggi, usaha rendah; B dampak tinggi, usaha tinggi; C dampak rendah, usaha rendah; D dampak rendah, usaha tinggi. Sumber daya terbatas. Urutan prioritas yang paling masuk akal?',o:['A, lalu B; C bila ada sisa kapasitas; D tidak dikerjakan','B, lalu A, C, dan D','C dan A dulu karena cepat selesai, lalu D','Semua dikerjakan bersamaan'],a:0,x:'Mulai dari quick win (A), lanjutkan proyek besar bernilai tinggi (B), isi sisa kapasitas dengan C, dan tinggalkan D yang mahal tetapi berdampak kecil.'},
+{q:'Satu pelanggan menyumbang 45% pendapatan unit Anda dan meminta diskon tambahan 10%, dengan ancaman pindah ke pesaing. Apa langkah terbaik?',o:['Langsung beri diskon agar pelanggan tidak pergi','Tolak permintaan itu karena merusak margin','Hitung dampak margin dan skenario kehilangan pelanggan, negosiasikan pertukaran nilai (misalnya kontrak lebih panjang atau volume lebih besar), dan percepat diversifikasi pelanggan','Ancam balik dengan menaikkan harga'],a:2,x:'Negosiasi yang baik berbasis data dan pertukaran nilai. Ketergantungan 45% pada satu pelanggan adalah risiko yang juga harus dikurangi.'},
+{q:'Tim pemasaran mengusulkan kampanye nasional senilai Rp 5 miliar berdasarkan uji coba yang sangat sukses di satu kota. Apa rekomendasi terbaik Anda?',o:['Langsung jalankan secara nasional selagi momentum bagus','Tolak karena biayanya terlalu besar','Perluas uji coba ke beberapa kota dengan karakter berbeda, lengkap dengan kelompok pembanding, sebelum memutuskan skala nasional','Potong anggaran menjadi separuh lalu jalankan secara nasional'],a:2,x:'Hasil satu kota bisa kebetulan atau khas kota itu. Uji coba bertahap dengan pembanding mengurangi risiko investasi besar.'}
+]},
+{id:'big5',name:'Gaya kerja',kind:'Kepribadian Big Five',min:7,likert:true,desc:'Seberapa sesuai setiap pernyataan dengan diri Anda. Diadaptasi dari Mini-IPIP, kuesioner Big Five 20 butir yang berstatus domain publik. Tidak ada jawaban benar atau salah.',tip:'Jawab spontan sesuai kebiasaan Anda sekarang, bukan gambaran diri yang ideal.',qs:[
+{q:'Saya biasanya menghidupkan suasana dalam acara kantor.',t:'E'},
+{q:'Saya ikut merasakan perasaan orang lain.',t:'A'},
+{q:'Saya langsung menyelesaikan tugas tanpa menunda.',t:'C'},
+{q:'Suasana hati saya sering berubah-ubah.',t:'S',r:1},
+{q:'Saya memiliki imajinasi yang hidup.',t:'O'},
+{q:'Saya tidak banyak bicara.',t:'E',r:1},
+{q:'Saya tidak tertarik dengan masalah orang lain.',t:'A',r:1},
+{q:'Saya sering lupa mengembalikan barang ke tempatnya.',t:'C',r:1},
+{q:'Saya santai hampir sepanjang waktu.',t:'S'},
+{q:'Saya tidak tertarik pada ide-ide abstrak.',t:'O',r:1},
+{q:'Saya mengobrol dengan banyak orang berbeda di acara kantor.',t:'E'},
+{q:'Saya dapat merasakan emosi orang lain.',t:'A'},
+{q:'Saya menyukai keteraturan.',t:'C'},
+{q:'Saya mudah merasa kesal.',t:'S',r:1},
+{q:'Saya kesulitan memahami ide-ide abstrak.',t:'O',r:1},
+{q:'Saya cenderung berada di belakang layar.',t:'E',r:1},
+{q:'Saya tidak terlalu peduli pada orang lain.',t:'A',r:1},
+{q:'Pekerjaan saya sering berantakan.',t:'C',r:1},
+{q:'Saya jarang merasa sedih.',t:'S'},
+{q:'Imajinasi saya kurang baik.',t:'O',r:1}
+]}
+];
+TESTS.forEach(t=>{t.n=t.likert?t.qs.length:Math.min(t.draw,t.qs.length)});
+
+const SRC=[
+['TestGorilla: Numerical Reasoning test','https://www.testgorilla.com/test-library/cognitive-ability/numerical-reasoning/','Empat tipe soal numerik: komputasi, estimasi, penalaran, dan interpretasi data.'],
+['TestGorilla: Critical Thinking test','https://www.testgorilla.com/test-library/cognitive-ability-tests/critical-thinking-test/','Silogisme, urutan dan susunan, argumen lemah, sebab-akibat, asumsi.'],
+['TestGorilla: Verbal Reasoning test','https://www.testgorilla.com/test-library/cognitive-ability-tests/verbal-reasoning-test/facts/','10 menit, 15 soal diambil dari bank 95 soal.'],
+['TestGorilla: Attention to Detail (Textual)','https://www.testgorilla.com/test-library/cognitive-ability-tests/attention-to-detail-textual-test/facts/','16 soal per tes diambil dari bank 100 soal.'],
+['TestGorilla: Leadership & People Management','https://www.testgorilla.com/test-library/situational-judgment-tests/leadership-people-management-test/','Situational judgment sekitar 10 menit, mengacu pada model Hersey-Blanchard.'],
+['TestGorilla: anti-cheating dan behavior tiers','https://support.testgorilla.com/hc/fr/articles/9028797639451','Soal disembunyikan saat pindah tab; tiga tingkat catatan perilaku.'],
+['The Interview Guys: panduan tes TestGorilla','https://blog.theinterviewguys.com/testgorilla-test-guide/','Satu soal per layar, tidak bisa kembali, waktu per tes.'],
+['JobTestPrep: Management SJT','https://www.jobtestprep.com/sjt-management-test','Lima kelompok kompetensi manajerial dan format jawaban paling efektif.'],
+['US OPM: contoh situational judgment test','https://www.opm.gov/policy-data-oversight/assessment-and-selection/examples/situational-judgement-test-example','Contoh resmi format SJT pemerintah AS.'],
+['Donnellan dkk. (2006): Mini-IPIP','https://pubmed.ncbi.nlm.nih.gov/16768595/','20 butir Big Five, empat per dimensi; sumber tes gaya kerja.'],
+['International Personality Item Pool','https://ipip.ori.org/','Bank butir kepribadian berstatus domain publik.'],
+['Dealls: contoh soal assessment promosi jabatan','https://dealls.com/pengembangan-karir/contoh-soal-assesment-promosi-jabatan','Kategori soal promosi di Indonesia: kepemimpinan, konflik, logika, dan lainnya.'],
+['KantorKu: contoh soal assessment promosi jabatan','https://kantorku.id/blog/contoh-soal-assessment-promosi-jabatan','Jenis tes promosi: manajerial, psikometri, studi kasus, wawancara STAR.']
+];
+
+const S={v:2,scr:'home',name:'',on:TESTS.map(t=>t.id),run:[],ti:0,qi:0,sel:null,plan:[],ans:{},ends:0,flags:0,hid:false,timeout:false,res:null};
+const HK='testanjing.v1.history';
+const hist=()=>{try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return[]}};
+const saveHist=h=>{try{localStorage.setItem(HK,JSON.stringify(h))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rng=n=>[...Array(n).keys()];
+const now=()=>{const d=new Date();return d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+', '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})};
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const byId=id=>TESTS.find(t=>t.id===id);
+const T=()=>byId(S.run[S.ti]);
+const band=p=>p>=80?['Kuat','Melampaui ambang latihan']:p>=60?['Cukup','Memenuhi ambang latihan']:['Perlu pengembangan','Di bawah ambang latihan'];
+const tier=f=>f===0?'tidak ada masalah':f<3?'ada beberapa catatan':'masalah besar';
+
+const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 11C7 13 6 22 9 27c4-1 6-8 6-15z" fill="#ff5b36"/><circle cx="17" cy="21" r="11" fill="currentColor"/><rect x="20" y="20" width="17" height="10" rx="5" fill="currentColor"/><circle cx="36" cy="22" r="2.6" fill="#ff5b36"/><circle cx="21" cy="17" r="1.8" fill="#fff"/></svg>';
+const dog='<svg viewBox="0 0 240 220" role="img" aria-label="Maskot anjing duduk"><ellipse cx="124" cy="211" rx="88" ry="8" fill="#16171a" opacity=".16"/><path d="M60 176C30 164 26 130 42 116" fill="none" stroke="#24211e" stroke-width="13" stroke-linecap="round"/><ellipse cx="104" cy="160" rx="54" ry="50" fill="#24211e"/><ellipse cx="92" cy="146" rx="26" ry="30" fill="#36312b"/><rect x="66" y="178" width="34" height="32" rx="16" fill="#1b1917"/><rect x="122" y="140" width="22" height="70" rx="11" fill="#24211e"/><rect x="142" y="148" width="20" height="62" rx="10" fill="#1b1917"/><ellipse cx="134" cy="208" rx="15" ry="5" fill="#d29a5c"/><ellipse cx="153" cy="208" rx="13" ry="5" fill="#c08a4f"/><circle cx="140" cy="78" r="38" fill="#24211e"/><ellipse cx="130" cy="66" rx="20" ry="16" fill="#36312b"/><rect x="150" y="80" width="64" height="34" rx="17" fill="#24211e"/><ellipse cx="184" cy="108" rx="26" ry="8" fill="#d29a5c"/><circle cx="211" cy="89" r="8" fill="#0d0c0b"/><circle cx="208" cy="86" r="2.4" fill="#fff" opacity=".6"/><ellipse cx="160" cy="57" rx="8" ry="3" fill="#d29a5c"/><circle cx="157" cy="68" r="6" fill="#fff"/><circle cx="159" cy="68" r="3.2" fill="#0d0c0b"/><path d="M120 46C100 50 94 86 104 112c14-2 24-26 22-60z" fill="#3a342e"/><path d="M106 112q24 14 54 3l3 12q-32 13-59-2z" fill="#ff5b36"/><circle cx="136" cy="132" r="7" fill="#f5c542"/></svg>';
+const top=()=>`<header class="top solo"><div class="wrap nav">${logo}<span>test anjing</span><span class="sub">Simulasi promosi karier</span></div></header>`;
+
+function home(){
+ const h=hist(),sel=TESTS.filter(t=>S.on.includes(t.id)),q=sel.reduce((a,t)=>a+t.n,0),m=sel.reduce((a,t)=>a+t.min,0),bank=TESTS.reduce((a,t)=>a+t.qs.length,0);
+ return `<header class="top"><div class="wrap nav">${logo}<span>test anjing</span><span class="sub">Simulasi promosi karier</span></div></header>
+ <section class="hero band"><div class="wrap hero-in">
+  <div><h1>Simulasi ujian promosi Senior Manager</h1><p class="lead">${TESTS.length} tes dari bank ${bank} soal. Setiap percobaan mengambil soal secara acak, satu soal per layar, dengan waktu berjalan per tes. Hasil dan pembahasannya keluar langsung.</p></div>
+  <form id="f" class="start" novalidate><label for="nm">Nama peserta</label><div class="row"><input id="nm" name="nm" autocomplete="name" placeholder="Nama lengkap" maxlength="60" value="${esc(S.name)}"><button class="btn" type="submit" ${sel.length?'':'disabled'}>Mulai asesmen</button></div><p class="small" style="margin:10px 0 0">${sel.length?`Terpilih ${sel.length} tes: ${q} soal, ${m} menit. Ada jeda di antara tes.`:'Pilih minimal satu tes di bawah.'}</p></form>
+ </div></section>
+ <section class="band"><div class="wrap grid2">
+  <div><h2>Pilih tes</h2><ul class="tests">${TESTS.map(t=>{const on=S.on.includes(t.id);return `<li class="${on?'':'off'}"><input type="checkbox" id="c-${t.id}" data-tsel="${t.id}" ${on?'checked':''}><label for="c-${t.id}"><b>${t.name}</b><span class="tag">${t.kind}</span></label><span class="tm">${t.min} mnt<small>${t.likert?t.n+' pernyataan':t.n+' dari '+t.qs.length+' soal'}</small></span><p>${t.desc}</p></li>`}).join('')}</ul><div class="tot"><span>Terpilih</span><span class="tm">${q} soal, ${m} mnt</span></div>
+  <p class="small">Soal disusun orisinal untuk latihan, mengikuti tipe dan format tes asesmen online pada daftar acuan di bawah. Ini bukan soal resmi ujian mana pun.</p></div>
+  <aside><h2>Aturan</h2><ul class="rules"><li>Satu soal per layar. Soal yang sudah lewat tidak bisa dibuka lagi.</li><li>Setiap tes punya waktu sendiri. Saat waktu habis, soal yang belum dijawab dihitung kosong.</li><li>Soal yang dilewati dihitung salah, tapi tidak ada pengurangan nilai. Kalau ragu, lebih baik menebak.</li><li>Jika Anda pindah tab atau jendela, soal disembunyikan, waktu tetap berjalan, dan kejadiannya tercatat di laporan.</li><li>Kalkulator dan kertas coretan boleh dipakai.</li><li>Keyboard: tekan A–D atau 1–5 untuk memilih, lalu Enter untuk lanjut.</li></ul>
+  ${h.length?`<h2>Riwayat di perangkat ini</h2><ul class="hist">${h.map(r=>`<li><span>${esc(r.name)}<small>${esc(r.date)}${r.k?', '+(Number(r.k)||0)+' tes':''}</small></span><b>${Number(r.overall)||0}%</b></li>`).join('')}</ul><button class="btn ghost sm" data-act="clear">Hapus riwayat</button>`:''}</aside>
+ </div></section>
+ <section class="band src"><div class="wrap"><h2>Acuan format soal</h2><p class="small">Tipe soal, durasi, dan cara kerja aplikasi ini disusun berdasarkan sumber berikut.</p><ol class="srcl">${SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a><span>${s[2]}</span></li>`).join('')}</ol></div></section>`;
+}
+function intro(){
+ const t=T();
+ return `${top()}<section class="band" style="flex:1"><div class="wrap intro"><div>
+ <h1>${t.name}</h1><p class="lead">${t.desc}</p>
+ <dl class="facts"><div><dt>Tes</dt><dd>${S.ti+1} dari ${S.run.length}</dd></div><div><dt>${t.likert?'Pernyataan':'Soal'}</dt><dd>${t.n}</dd></div><div><dt>Waktu</dt><dd>${t.min} menit</dd></div><div><dt>Jenis</dt><dd>${t.kind}</dd></div></dl>
+ <p class="note">${t.tip} Waktu mulai berjalan saat Anda menekan tombol di bawah.</p><button class="btn" data-act="begin">Mulai tes</button></div>
+ <div class="art">${dog}</div></div></section>`;
+}
+function quest(){
+ const t=T(),p=S.plan[S.ti],oi=p.order[S.qi],q=t.qs[oi],n=p.order.length;
+ const opts=t.likert?LK.map((l,i)=>({i:i+1,l})):p.perms[oi].map(i=>({i,l:q.o[i]}));
+ return `<div class="qbar"><div class="qb-in">${logo}<b class="qt">${t.name}</b><span class="qc">${S.qi+1}/${n}</span><span id="tm" class="timer" aria-label="Sisa waktu">${fmt(S.ends-Date.now())}</span></div><div class="prog"><i style="width:${S.qi/n*100}%"></i></div></div>
+ <main class="band qmain"><div class="wrap qgrid">
+  <div class="stem"><p class="qn">Pertanyaan ${S.qi+1} dari ${n}${t.likert?', pilih seberapa sesuai dengan diri Anda':q.ctx&&q.ctx[0]==='p'?', berdasarkan bacaan':''}</p>${q.ctx?`<div class="scroll">${CTX[q.ctx]}</div>`:''}<div class="qq">${q.q}</div></div>
+  <div class="opts" role="radiogroup" aria-label="Pilihan jawaban">${opts.map((o,k)=>`<button type="button" class="opt" role="radio" aria-checked="${S.sel===o.i}" data-pick="${o.i}"><span class="key">${t.likert?o.i:'ABCDE'[k]}</span><span>${o.l}</span></button>`).join('')}</div>
+ </div></main>
+ <div class="qfoot"><div class="wrap qf-in"><button type="button" class="btn ghost" data-act="skip">Lewati</button><button type="button" class="btn" data-act="next" ${S.sel==null?'disabled':''}>Simpan &amp; lanjut</button></div></div>
+ ${S.hid?`<div class="veil" role="dialog" aria-modal="true" aria-labelledby="vh"><div class="vbox"><h2 id="vh">Soal disembunyikan</h2><p>Anda meninggalkan halaman tes. Kejadian ini tercatat (${S.flags} kali) dan waktu tetap berjalan.</p><button type="button" class="btn" data-act="show">Tampilkan soal</button></div></div>`:''}`;
+}
+function done(){
+ const t=T(),p=S.plan[S.ti],a=S.ans[t.id]||[],n=p.order.length,got=p.order.filter(i=>a[i]!=null).length,last=S.ti===S.run.length-1,nx=last?null:byId(S.run[S.ti+1]);
+ return `${top()}<section class="band" style="flex:1"><div class="wrap intro"><div>
+ <h1>${S.timeout?'Waktu habis':'Tes selesai'}</h1><p class="lead">${t.name}: ${got} dari ${n} soal dijawab.${S.timeout?' Soal yang belum dijawab dihitung kosong.':''}</p>
+ ${last?`<p>Itu tes terakhir. Hasil lengkap dan pembahasan sudah siap.</p><button class="btn" data-act="finish">Lihat hasil</button>`:`<dl class="facts"><div><dt>Berikutnya</dt><dd>${nx.name}</dd></div><div><dt>Waktu</dt><dd>${nx.min} menit</dd></div></dl><p class="note">Ambil napas dulu. Waktu tes berikutnya baru berjalan setelah Anda menekan Mulai tes.</p><button class="btn" data-act="cont">Lanjut ke tes berikutnya</button>`}
+ </div><div class="art">${dog}</div></div></section>`;
+}
+function score(){
+ const per=S.run.map((id,k)=>({t:byId(id),p:S.plan[k]})).filter(x=>!x.t.likert).map(({t,p})=>{const a=S.ans[t.id]||[],c=p.order.filter(i=>a[i]===t.qs[i].a).length,sk=p.order.filter(i=>a[i]==null).length;return{id:t.id,name:t.name,c,sk,n:p.order.length,p:Math.round(c/p.order.length*100)}});
+ const overall=per.length?Math.round(per.reduce((s,x)=>s+x.p,0)/per.length):null;
+ const bt=byId('big5'),ba=S.ans.big5;
+ const traits=S.run.includes('big5')?Object.keys(TR).map(k=>{const v=bt.qs.map((q,i)=>q.t===k&&ba&&ba[i]!=null?(q.r?6-ba[i]:ba[i]):null).filter(x=>x!=null);return{k,p:v.length?Math.round((v.reduce((a,b)=>a+b,0)/v.length-1)/4*100):null}}):[];
+ return{per,overall,traits,flags:S.flags,date:now(),name:S.name,k:S.run.length};
+}
+function result(){
+ const r=S.res,b=r.overall==null?['Profil saja','Tidak ada tes bernilai yang dipilih']:band(r.overall);
+ const rev=S.run.map((id,k)=>({t:byId(id),p:S.plan[k]})).filter(x=>!x.t.likert).map(({t,p})=>{const a=S.ans[t.id]||[],pr=r.per.find(x=>x.id===t.id),cx=[...new Set(p.order.map(i=>t.qs[i].ctx).filter(Boolean))];return `<details><summary>${t.name}: ${pr.c} dari ${pr.n} benar</summary>${cx.map(c=>`<div class="scroll" style="margin-top:12px">${CTX[c]}</div>`).join('')}<ol class="rv">${p.order.map(i=>{const q=t.qs[i],v=a[i],ok=v===q.a;return `<li><span class="st ${v==null?'sk':ok?'ok':'no'}">${v==null?'Kosong':ok?'Benar':'Salah'}</span>${q.c?`<span class="ct">${q.c}</span>`:''}<div style="margin-top:6px;font-weight:700">${q.q}</div>${v!=null&&!ok?`<p>Jawaban Anda: ${q.o[v]}</p>`:''}<p>Kunci: <b>${q.o[q.a]}</b></p><p class="why">${q.x}</p></li>`}).join('')}</ol></details>`}).join('');
+ const scored=r.per.length;
+ return `${top()}<section class="hero band"><div class="wrap res-top">
+  <div><h1>Hasil asesmen ${esc(r.name)}</h1><p class="lead">${esc(r.date)}. ${scored?`Skor total adalah rata-rata ${scored} tes dengan bobot sama.`:''}${r.traits.length?' Tes gaya kerja tidak dinilai benar atau salah.':''}</p><div class="chips"><span class="chip">${b[0]}</span><span class="chip">Integritas: ${tier(r.flags)} (${r.flags}× keluar halaman)</span></div></div>
+  <div class="big"><span class="num">${r.overall==null?'–':r.overall}<small>${r.overall==null?'':'%'}</small></span><span>${b[1]}</span></div>
+ </div></section>
+ <section class="band"><div class="wrap grid2">
+  <div>${scored?`<h2>Skor per tes</h2><div class="bars">${r.per.map(x=>`<div class="bar"><span class="bl">${x.name}</span><span class="bv">${x.p}%</span><span class="bt"><i class="${x.p>=80?'hi':x.p<60?'lo':''}" style="width:${Math.max(x.p,1)}%"></i></span><small>${x.c} dari ${x.n} benar${x.sk?`, ${x.sk} kosong`:''}. ${band(x.p)[0]}.</small></div>`).join('')}</div><p class="small">Ambang latihan: 80% ke atas kuat, 60–79% cukup. Ini ambang simulasi, bukan standar resmi perusahaan mana pun.</p>`:''}</div>
+  <div>${r.traits.length?`<h2>Profil gaya kerja</h2>${r.traits.map(x=>{const d=TR[x.k];return `<div class="tr"><b>${d[0]}</b>${x.p==null?' <span class="small">tidak dijawab</span>':''}<div class="poles"><span>${d[1]}</span><span>${d[2]}</span></div><div class="track">${x.p==null?'':`<i style="left:${x.p}%"></i>`}</div></div>`}).join('')}<p class="small">Diadaptasi dari Mini-IPIP (Donnellan dkk., 2006), empat pernyataan per dimensi. Hasilnya gambaran kasar; tidak ada posisi yang lebih baik dari yang lain.</p>`:''}</div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap">${rev?`<h2>Pembahasan</h2>${rev}`:''}
+  <div class="acts"><button class="btn" data-act="copy">Salin ringkasan</button><button class="btn ghost" data-act="again">Ulangi asesmen</button><span id="msg" role="status"></span></div></div></section>`;
+}
+const VIEWS={home,intro,q:quest,done,result};
+function render(){$('#app').innerHTML=VIEWS[S.scr]();}
+function go(){render();window.scrollTo(0,0);}
+function start(){
+ const el=$('#nm');S.name=(el&&el.value.trim())||'Peserta';
+ S.run=TESTS.filter(t=>S.on.includes(t.id)).map(t=>t.id);
+ if(!S.run.length)return;
+ S.plan=S.run.map(id=>{const t=byId(id),order=t.likert?rng(t.qs.length):shuf(rng(t.qs.length)).slice(0,t.n);return{order,perms:t.qs.map(q=>t.likert||q.fix?rng((q.o||[]).length):shuf(rng(q.o.length)))}});
+ S.ans={};S.flags=0;S.ti=0;S.res=null;S.scr='intro';go();
+}
+function begin(){const t=T();S.ans[t.id]=Array(t.qs.length).fill(null);S.qi=0;S.sel=null;S.hid=false;S.timeout=false;S.ends=Date.now()+t.min*6e4;S.scr='q';go();}
+function endT(to){S.timeout=to;S.sel=null;S.hid=false;S.scr='done';go();}
+function next(skip){
+ const t=T(),p=S.plan[S.ti];S.ans[t.id][p.order[S.qi]]=skip?null:S.sel;S.sel=null;S.qi++;
+ if(S.qi>=p.order.length)endT(false);else go();
+}
+function finish(){
+ S.res=score();const h=hist();h.unshift({date:S.res.date,name:S.res.name,overall:S.res.overall??0,k:S.res.k});saveHist(h.slice(0,6));
+ S.scr='result';go();
+}
+function tick(){
+ if(S.scr!=='q')return;
+ const rem=S.ends-Date.now(),el=$('#tm');
+ if(el){el.textContent=fmt(rem);el.classList.toggle('low',rem<60e3)}
+ if(rem<=0)endT(true);
+}
+function msg(s){const m=$('#msg');if(m)m.textContent=s}
+function summary(){
+ const r=S.res;
+ return [`Hasil simulasi Test Anjing: ${r.name}`,r.date,r.overall==null?'':`Skor total: ${r.overall}% (${band(r.overall)[0]})`,...r.per.map(x=>`- ${x.name}: ${x.p}% (${x.c}/${x.n})`),...(r.traits.length?['Gaya kerja:',...r.traits.map(x=>`- ${TR[x.k][0]}: ${x.p==null?'tidak dijawab':x.p+'/100'}`)]:[]),`Integritas: ${tier(r.flags)} (${r.flags}x keluar halaman)`].filter(Boolean).join('\n');
+}
+function pick(v){
+ S.sel=v;
+ document.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-checked',String(+b.dataset.pick===v)));
+ const n=$('[data-act=next]');if(n)n.disabled=false;
+}
+document.addEventListener('click',e=>{
+ const p=e.target.closest('[data-pick]');if(p){pick(+p.dataset.pick);return}
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const a=b.dataset.act;
+ if(a==='begin')begin();
+ else if(a==='next'&&S.sel!=null)next(false);
+ else if(a==='skip')next(true);
+ else if(a==='show'){S.hid=false;render();}
+ else if(a==='cont'){S.ti++;S.scr='intro';go();}
+ else if(a==='finish')finish();
+ else if(a==='again'){S.scr='home';S.res=null;S.ans={};go();}
+ else if(a==='clear'){saveHist([]);render();}
+ else if(a==='copy'){try{navigator.clipboard.writeText(summary()).then(()=>msg('Ringkasan tersalin.'),()=>msg('Browser menolak menyalin.'))}catch(err){msg('Browser menolak menyalin.')}}
+});
+document.addEventListener('change',e=>{
+ const c=e.target.closest('[data-tsel]');if(!c)return;
+ const id=c.dataset.tsel;S.on=c.checked?[...new Set([...S.on,id])]:S.on.filter(x=>x!==id);
+ const y=window.scrollY;render();window.scrollTo(0,y);const f=document.getElementById('c-'+id);if(f)f.focus();
+});
+document.addEventListener('input',e=>{if(e.target.id==='nm')S.name=e.target.value;});
+document.addEventListener('submit',e=>{e.preventDefault();start();});
+document.addEventListener('keydown',e=>{
+ if(S.scr!=='q'||S.hid||e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=e.key.toLowerCase(),btns=[...document.querySelectorAll('.opt')];
+ let i='abcde'.indexOf(k);if(i<0)i='12345'.indexOf(k);
+ if(i>=0&&btns[i]){e.preventDefault();pick(+btns[i].dataset.pick);btns[i].focus();}
+ else if(k==='enter'&&S.sel!=null&&!(e.target.closest&&e.target.closest('[data-act]'))){e.preventDefault();next(false);}
+});
+const leave=()=>{if(S.scr==='q'&&!S.hid){S.hid=true;S.flags++;render();}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});
+window.addEventListener('blur',leave);
+document.addEventListener('copy',e=>{if(S.scr==='q')e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(S.scr==='q')e.preventDefault()});
+setInterval(tick,250);
+window.claude?.hot?.snapshot?.(()=>S);
+const boot=d=>{if(d&&d.v===2)Object.assign(S,d);if(S.scr==='result'&&!S.res)S.scr='home';render();tick();};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
