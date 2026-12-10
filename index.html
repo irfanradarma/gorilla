@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Test Anjing</title>
-<meta name="claude:search" content="Test Anjing adalah aplikasi simulasi asesmen online untuk latihan ujian promosi karier level senior manager. Peserta memilih tes lalu mengerjakannya berwaktu, satu soal per layar, dengan soal acak dari bank: numerik, berpikir kritis, verbal, ketelitian, kepemimpinan, penilaian bisnis, dan gaya kerja Big Five. Hasilnya langsung tampil dengan skor per tes, profil kepribadian, pembahasan, dan daftar sumber acuan. Tampilannya mirip platform tes rekrutmen online, dengan warna bola tenis dan maskot anjing.">
+<meta name="claude:search" content="Test Anjing adalah aplikasi tes online bertema anjing. Peserta memilih tes, mengatur kontrol waktu per tes atau per soal, lalu menjawab soal acak satu per layar: numerik, berpikir kritis, verbal, ketelitian, kepemimpinan, bisnis, dan kepribadian Big Five. Rapor tampil langsung dengan skor, profil, dan pembahasan. Tampilannya mirip platform asesmen online, berwarna bola tenis dengan maskot anjing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -39,6 +39,18 @@ p{margin:0 0 1em}
 .hero .small{color:#3d4128}
 .hero-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
 .start label{display:block;font-weight:700;margin-bottom:6px}
+.tc{border:0;padding:0;margin:18px 0 0;min-width:0}
+.tc legend{font-weight:700;margin-bottom:6px;padding:0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--on);border-radius:12px;overflow:hidden}
+.seg button{font:inherit;font-weight:700;font-size:15px;min-height:46px;border:0;background:transparent;color:var(--on);cursor:pointer;padding:0 8px}
+.seg button+button{border-left:2px solid var(--on)}
+.seg button[aria-checked=true]{background:var(--on);color:#fff}
+.tco{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;min-height:44px}
+.pill{font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:0 14px;border:2px solid var(--on);border-radius:999px;background:transparent;color:var(--on);cursor:pointer;white-space:nowrap}
+.pill[aria-pressed=true]{background:var(--on);color:#fff}
+.tcl{font-size:14px;font-weight:600}
+.start .cus{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;margin:0}
+#secx{font:inherit;font-size:16px;width:84px;height:44px;padding:0 10px;border:2px solid var(--on);border-radius:10px;background:#fff;color:#16171a}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 #nm{font:inherit;font-size:16px;height:52px;padding:0 16px;border:2px solid var(--on);border-radius:12px;background:#fff;color:#16171a;flex:1 1 200px}
 .btn{font:inherit;font-weight:700;font-size:16px;min-height:52px;padding:0 26px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--bg);cursor:pointer;white-space:nowrap}
@@ -153,7 +165,7 @@ summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32px}
 </style>
 </head>
 <body>
-<div id="app"><div class="top solo"><div class="wrap nav">test anjing</div></div><div class="band"><div class="wrap"><h1>Simulasi ujian promosi Senior Manager</h1><p>Memuat…</p></div></div></div>
+<div id="app"><div class="top solo"><div class="wrap nav">test anjing</div></div><div class="band"><div class="wrap"><h1>Test Anjing</h1><p>Memuat…</p></div></div></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -250,7 +262,7 @@ const TESTS=[
 {c:'Pengaruh lintas fungsi',q:'Anda memimpin proyek lintas divisi, tetapi anggota dari divisi lain tidak melapor kepada Anda dan sering absen rapat. Apa langkah paling efektif?',o:['Laporkan ketidakhadiran mereka ke direksi','Sepakati dengan atasan mereka soal alokasi waktu dan peran di proyek, serta tunjukkan manfaat proyek bagi divisi mereka','Kerjakan proyek dengan tim Anda sendiri saja','Kirim email teguran kepada anggota yang absen'],a:1,x:'Tanpa wewenang formal, pengaruh dibangun lewat kesepakatan dengan atasan mereka dan kepentingan bersama.'},
 {c:'Manajemen krisis',q:'Sistem layanan pelanggan mati tiga jam di jam sibuk dan keluhan ramai di media sosial. Apa langkah terbaik Anda sebagai pemimpin unit?',o:['Tunggu sistem pulih, baru menyampaikan informasi ke publik','Pastikan tim teknis fokus pada pemulihan, tunjuk satu juru bicara untuk kabar berkala kepada pelanggan, lalu lakukan analisis akar masalah setelah pulih','Minta seluruh staf menjawab keluhan satu per satu tanpa koordinasi','Cari dulu siapa yang bertanggung jawab atas gangguan'],a:1,x:'Dalam krisis: pulihkan layanan, komunikasikan satu suara secara berkala, lalu belajar dari akar masalah. Mencari kambing hitam di tengah krisis memperlambat pemulihan.'}
 ]},
-{id:'biz',name:'Penilaian bisnis & strategi',kind:'Business judgment',min:12,draw:8,desc:'Keputusan bisnis level senior: biaya total, titik impas, ROI, margin, sunk cost, prioritas, risiko, dan pemangku kepentingan.',tip:'Beberapa soal butuh hitungan singkat. Pilih jawaban yang paling bisa Anda pertanggungjawabkan di depan direksi.',qs:[
+{id:'biz',name:'Penilaian bisnis & strategi',kind:'Business judgment',min:12,draw:8,desc:'Keputusan bisnis: biaya total, titik impas, ROI, margin, sunk cost, prioritas, risiko, dan pemangku kepentingan.',tip:'Beberapa soal butuh hitungan singkat. Pilih jawaban yang paling bisa Anda pertanggungjawabkan di depan direksi.',qs:[
 {q:'Dua vendor sistem memiliki fitur setara. Vendor A: lisensi Rp 500 juta sekali bayar plus pemeliharaan Rp 50 juta per tahun. Vendor B: langganan Rp 160 juta per tahun. Untuk horizon 5 tahun tanpa diskonto, mana yang lebih hemat?',o:['Vendor A, lebih hemat Rp 50 juta','Vendor B, lebih hemat Rp 50 juta','Biaya keduanya sama','Vendor A, lebih hemat Rp 300 juta'],a:0,x:'A = 500 + 5 × 50 = Rp 750 juta. B = 5 × 160 = Rp 800 juta. A lebih hemat Rp 50 juta. Angka Rp 300 juta muncul jika biaya pemeliharaan terlupa.'},
 {q:'Pendapatan unit Anda naik 8% tahun ini, tetapi pangsa pasarnya turun dari 20% menjadi 18%. Berapa kira-kira pertumbuhan pasar secara keseluruhan?',o:['8%','10%','12%','20%'],a:3,x:'Ukuran pasar = pendapatan ÷ pangsa. Sebelumnya 1 ÷ 0,20 = 5, sekarang 1,08 ÷ 0,18 = 6. Pasar tumbuh 20%, jauh di atas unit Anda.'},
 {q:'Proyek transformasi digital terlambat 4 bulan, sudah menyerap 70% anggaran, tetapi baru 40% ruang lingkup yang selesai. Sponsor ingin lanjut “karena sudah terlanjur keluar banyak”. Apa rekomendasi terbaik Anda?',o:['Lanjutkan sesuai rencana karena biaya yang sudah keluar akan sia-sia jika berhenti','Hentikan segera untuk mencegah kerugian yang lebih besar','Evaluasi ulang berdasarkan biaya yang masih dibutuhkan dan manfaat ke depan, lalu lanjutkan, ubah lingkup, atau hentikan sesuai hasilnya','Tambah anggaran 30% agar proyek bisa selesai'],a:2,x:'Biaya yang sudah keluar (sunk cost) tidak relevan untuk keputusan. Yang menentukan adalah biaya tambahan dibandingkan manfaat yang masih bisa diraih.'},
@@ -303,12 +315,18 @@ const SRC=[
 ['US OPM: contoh situational judgment test','https://www.opm.gov/policy-data-oversight/assessment-and-selection/examples/situational-judgement-test-example','Contoh resmi format SJT pemerintah AS.'],
 ['Donnellan dkk. (2006): Mini-IPIP','https://pubmed.ncbi.nlm.nih.gov/16768595/','20 butir Big Five, empat per dimensi; sumber tes gaya kerja.'],
 ['International Personality Item Pool','https://ipip.ori.org/','Bank butir kepribadian berstatus domain publik.'],
-['Dealls: contoh soal assessment promosi jabatan','https://dealls.com/pengembangan-karir/contoh-soal-assesment-promosi-jabatan','Kategori soal promosi di Indonesia: kepemimpinan, konflik, logika, dan lainnya.'],
-['KantorKu: contoh soal assessment promosi jabatan','https://kantorku.id/blog/contoh-soal-assessment-promosi-jabatan','Jenis tes promosi: manajerial, psikometri, studi kasus, wawancara STAR.']
+['Dealls: contoh soal asesmen','https://dealls.com/pengembangan-karir/contoh-soal-assesment-promosi-jabatan','Kategori soal asesmen di Indonesia: kepemimpinan, konflik, logika, dan lainnya.'],
+['KantorKu: contoh soal asesmen','https://kantorku.id/blog/contoh-soal-assessment-promosi-jabatan','Jenis tes asesmen: manajerial, psikometri, studi kasus, wawancara STAR.']
 ];
 
-const S={v:2,scr:'home',name:'',on:TESTS.map(t=>t.id),run:[],ti:0,qi:0,sel:null,plan:[],ans:{},ends:0,flags:0,hid:false,timeout:false,res:null};
-const HK='testanjing.v1.history';
+const S={v:3,scr:'home',name:'',on:TESTS.map(t=>t.id),run:[],ti:0,qi:0,sel:null,plan:[],ans:{},ends:0,flags:0,qto:0,hid:false,timeout:false,res:null,tc:{mode:'test',sec:60,mult:1}};
+const HK='testanjing.v1.history',TK='testanjing.v1.tc';
+const clampSec=v=>Math.min(600,Math.max(10,Math.round(+v)||60));
+try{const v=JSON.parse(localStorage.getItem(TK));if(v&&['test','q','none'].includes(v.mode))S.tc={mode:v.mode,sec:clampSec(v.sec),mult:[0.75,1,1.5].includes(+v.mult)?+v.mult:1}}catch(e){}
+const saveTc=()=>{try{localStorage.setItem(TK,JSON.stringify(S.tc))}catch(e){}};
+const tcText=()=>S.tc.mode==='q'?`${S.tc.sec} detik per soal`:S.tc.mode==='none'?'tanpa batas waktu':S.tc.mult===1?'waktu standar per tes':S.tc.mult<1?'waktu ketat per tes (×0,75)':'waktu longgar per tes (×1,5)';
+const tmin=t=>S.tc.mode==='q'?t.n*S.tc.sec/60:S.tc.mode==='none'?0:t.min*S.tc.mult;
+const tlabel=t=>S.tc.mode==='q'?`${S.tc.sec} dtk/soal`:S.tc.mode==='none'?'Bebas':`${Math.round(t.min*S.tc.mult)} mnt`;
 const hist=()=>{try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return[]}};
 const saveHist=h=>{try{localStorage.setItem(HK,JSON.stringify(h))}catch(e){}};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -317,25 +335,28 @@ const now=()=>{const d=new Date();return d.toLocaleDateString('id-ID',{day:'nume
 const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const byId=id=>TESTS.find(t=>t.id===id);
 const T=()=>byId(S.run[S.ti]);
-const band=p=>p>=80?['Kuat','Melampaui ambang latihan']:p>=60?['Cukup','Memenuhi ambang latihan']:['Perlu pengembangan','Di bawah ambang latihan'];
+const band=p=>p>=80?['Anjing pintar','Dapat biskuit ekstra']:p>=60?['Anjing baik','Dapat biskuit']:['Perlu latihan lagi','Belum dapat biskuit'];
 const tier=f=>f===0?'tidak ada masalah':f<3?'ada beberapa catatan':'masalah besar';
 
 const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 11C7 13 6 22 9 27c4-1 6-8 6-15z" fill="#ff5b36"/><circle cx="17" cy="21" r="11" fill="currentColor"/><rect x="20" y="20" width="17" height="10" rx="5" fill="currentColor"/><circle cx="36" cy="22" r="2.6" fill="#ff5b36"/><circle cx="21" cy="17" r="1.8" fill="#fff"/></svg>';
 const dog='<svg viewBox="0 0 240 220" role="img" aria-label="Maskot anjing duduk"><ellipse cx="124" cy="211" rx="88" ry="8" fill="#16171a" opacity=".16"/><path d="M60 176C30 164 26 130 42 116" fill="none" stroke="#24211e" stroke-width="13" stroke-linecap="round"/><ellipse cx="104" cy="160" rx="54" ry="50" fill="#24211e"/><ellipse cx="92" cy="146" rx="26" ry="30" fill="#36312b"/><rect x="66" y="178" width="34" height="32" rx="16" fill="#1b1917"/><rect x="122" y="140" width="22" height="70" rx="11" fill="#24211e"/><rect x="142" y="148" width="20" height="62" rx="10" fill="#1b1917"/><ellipse cx="134" cy="208" rx="15" ry="5" fill="#d29a5c"/><ellipse cx="153" cy="208" rx="13" ry="5" fill="#c08a4f"/><circle cx="140" cy="78" r="38" fill="#24211e"/><ellipse cx="130" cy="66" rx="20" ry="16" fill="#36312b"/><rect x="150" y="80" width="64" height="34" rx="17" fill="#24211e"/><ellipse cx="184" cy="108" rx="26" ry="8" fill="#d29a5c"/><circle cx="211" cy="89" r="8" fill="#0d0c0b"/><circle cx="208" cy="86" r="2.4" fill="#fff" opacity=".6"/><ellipse cx="160" cy="57" rx="8" ry="3" fill="#d29a5c"/><circle cx="157" cy="68" r="6" fill="#fff"/><circle cx="159" cy="68" r="3.2" fill="#0d0c0b"/><path d="M120 46C100 50 94 86 104 112c14-2 24-26 22-60z" fill="#3a342e"/><path d="M106 112q24 14 54 3l3 12q-32 13-59-2z" fill="#ff5b36"/><circle cx="136" cy="132" r="7" fill="#f5c542"/></svg>';
-const top=()=>`<header class="top solo"><div class="wrap nav">${logo}<span>test anjing</span><span class="sub">Simulasi promosi karier</span></div></header>`;
+const top=()=>`<header class="top solo"><div class="wrap nav">${logo}<span>test anjing</span><span class="sub">Sekolah anjing pintar</span></div></header>`;
 
 function home(){
- const h=hist(),sel=TESTS.filter(t=>S.on.includes(t.id)),q=sel.reduce((a,t)=>a+t.n,0),m=sel.reduce((a,t)=>a+t.min,0),bank=TESTS.reduce((a,t)=>a+t.qs.length,0);
- return `<header class="top"><div class="wrap nav">${logo}<span>test anjing</span><span class="sub">Simulasi promosi karier</span></div></header>
+ const h=hist(),sel=TESTS.filter(t=>S.on.includes(t.id)),q=sel.reduce((a,t)=>a+t.n,0),m=Math.round(sel.reduce((a,t)=>a+tmin(t),0)),bank=TESTS.reduce((a,t)=>a+t.qs.length,0);
+ return `<header class="top"><div class="wrap nav">${logo}<span>test anjing</span><span class="sub">Sekolah anjing pintar</span></div></header>
  <section class="hero band"><div class="wrap hero-in">
-  <div><h1>Simulasi ujian promosi Senior Manager</h1><p class="lead">${TESTS.length} tes dari bank ${bank} soal. Setiap percobaan mengambil soal secara acak, satu soal per layar, dengan waktu berjalan per tes. Hasil dan pembahasannya keluar langsung.</p></div>
-  <form id="f" class="start" novalidate><label for="nm">Nama peserta</label><div class="row"><input id="nm" name="nm" autocomplete="name" placeholder="Nama lengkap" maxlength="60" value="${esc(S.name)}"><button class="btn" type="submit" ${sel.length?'':'disabled'}>Mulai asesmen</button></div><p class="small" style="margin:10px 0 0">${sel.length?`Terpilih ${sel.length} tes: ${q} soal, ${m} menit. Ada jeda di antara tes.`:'Pilih minimal satu tes di bawah.'}</p></form>
+  <div><h1>Seberapa pintar anjing ini?</h1><p class="lead">${TESTS.length} ujian untuk anjing yang ingin naik kelas: berhitung, berpikir, membaca, mengendus kesalahan, memimpin kawanan, dan berdagang tulang. Soal diambil acak dari bank ${bank} soal, satu per layar, dan rapornya keluar langsung.</p></div>
+  <form id="f" class="start" novalidate><label for="nm">Nama anjing</label><div class="row"><input id="nm" name="nm" autocomplete="off" placeholder="Misalnya Bruno" maxlength="60" value="${esc(S.name)}"><button class="btn" type="submit" ${sel.length?'':'disabled'}>Mulai ujian</button></div>
+  <fieldset class="tc"><legend>Kontrol waktu</legend><div class="seg" role="radiogroup" aria-label="Mode waktu">${[['test','Per tes'],['q','Per soal'],['none','Tanpa waktu']].map(([k,l])=>`<button type="button" role="radio" aria-checked="${S.tc.mode===k}" data-tcm="${k}">${l}</button>`).join('')}</div>
+  <div class="tco">${S.tc.mode==='test'?[[0.75,'Ketat ×0,75'],[1,'Standar'],[1.5,'Longgar ×1,5']].map(([v,l])=>`<button type="button" class="pill" aria-pressed="${S.tc.mult===v}" data-mult="${v}">${l}</button>`).join(''):S.tc.mode==='q'?[30,45,60,90,120].map(v=>`<button type="button" class="pill" aria-pressed="${S.tc.sec===v}" data-sec="${v}">${v} dtk</button>`).join('')+`<label class="cus" for="secx"><span>Lainnya</span><input id="secx" type="number" inputmode="numeric" min="10" max="600" step="5" value="${S.tc.sec}"><span>detik</span></label>`:'<span class="tcl">Waktu tidak dihitung. Cocok untuk belajar santai; skor tetap dihitung.</span>'}</div></fieldset>
+  <p class="small" style="margin:10px 0 0">${sel.length?`Terpilih ${sel.length} tes: ${q} soal, ${S.tc.mode==='none'?'tanpa batas waktu':'sekitar '+m+' menit'}. Ada jeda di antara tes.`:'Pilih minimal satu tes di bawah.'}</p></form>
  </div></section>
  <section class="band"><div class="wrap grid2">
-  <div><h2>Pilih tes</h2><ul class="tests">${TESTS.map(t=>{const on=S.on.includes(t.id);return `<li class="${on?'':'off'}"><input type="checkbox" id="c-${t.id}" data-tsel="${t.id}" ${on?'checked':''}><label for="c-${t.id}"><b>${t.name}</b><span class="tag">${t.kind}</span></label><span class="tm">${t.min} mnt<small>${t.likert?t.n+' pernyataan':t.n+' dari '+t.qs.length+' soal'}</small></span><p>${t.desc}</p></li>`}).join('')}</ul><div class="tot"><span>Terpilih</span><span class="tm">${q} soal, ${m} mnt</span></div>
-  <p class="small">Soal disusun orisinal untuk latihan, mengikuti tipe dan format tes asesmen online pada daftar acuan di bawah. Ini bukan soal resmi ujian mana pun.</p></div>
-  <aside><h2>Aturan</h2><ul class="rules"><li>Satu soal per layar. Soal yang sudah lewat tidak bisa dibuka lagi.</li><li>Setiap tes punya waktu sendiri. Saat waktu habis, soal yang belum dijawab dihitung kosong.</li><li>Soal yang dilewati dihitung salah, tapi tidak ada pengurangan nilai. Kalau ragu, lebih baik menebak.</li><li>Jika Anda pindah tab atau jendela, soal disembunyikan, waktu tetap berjalan, dan kejadiannya tercatat di laporan.</li><li>Kalkulator dan kertas coretan boleh dipakai.</li><li>Keyboard: tekan A–D atau 1–5 untuk memilih, lalu Enter untuk lanjut.</li></ul>
-  ${h.length?`<h2>Riwayat di perangkat ini</h2><ul class="hist">${h.map(r=>`<li><span>${esc(r.name)}<small>${esc(r.date)}${r.k?', '+(Number(r.k)||0)+' tes':''}</small></span><b>${Number(r.overall)||0}%</b></li>`).join('')}</ul><button class="btn ghost sm" data-act="clear">Hapus riwayat</button>`:''}</aside>
+  <div><h2>Pilih tes</h2><ul class="tests">${TESTS.map(t=>{const on=S.on.includes(t.id);return `<li class="${on?'':'off'}"><input type="checkbox" id="c-${t.id}" data-tsel="${t.id}" ${on?'checked':''}><label for="c-${t.id}"><b>${t.name}</b><span class="tag">${t.kind}</span></label><span class="tm">${tlabel(t)}<small>${t.likert?t.n+' pernyataan':t.n+' dari '+t.qs.length+' soal'}</small></span><p>${t.desc}</p></li>`}).join('')}</ul><div class="tot"><span>Terpilih</span><span class="tm">${q} soal, ${S.tc.mode==='none'?'tanpa waktu':'± '+m+' mnt'}</span></div>
+  <p class="small">Soal disusun orisinal untuk latihan, mengikuti tipe dan format tes online pada daftar acuan di bawah. Ini bukan soal resmi ujian mana pun.</p></div>
+  <aside><h2>Aturan main</h2><ul class="rules"><li>Satu soal per layar. Soal yang sudah lewat tidak bisa diulang, seperti tulang yang sudah dikubur.</li><li>${S.tc.mode==='q'?`Setiap soal punya ${S.tc.sec} detik. Kalau waktunya habis, soal otomatis lewat dan dihitung kosong.`:S.tc.mode==='none'?'Tidak ada batas waktu, tapi skor tetap dihitung.':'Setiap tes punya waktu sendiri. Saat waktu habis, soal yang belum dijawab dihitung kosong.'}</li><li>Soal yang dilewati dihitung salah, tapi tidak ada pengurangan nilai. Kalau ragu, tebak saja.</li><li>Kalau kabur ke tab atau jendela lain, soal disembunyikan, waktu tetap jalan, dan kejadiannya tercatat di rapor.</li><li>Kalkulator dan kertas coretan boleh dipakai.</li><li>Keyboard: tekan A–D atau 1–5 untuk memilih, lalu Enter untuk lanjut.</li></ul>
+  ${h.length?`<h2>Riwayat di perangkat ini</h2><ul class="hist">${h.map(r=>`<li><span>${esc(r.name)}<small>${esc(r.date)}${r.k?', '+(Number(r.k)||0)+' tes':''}${r.tcl?', '+esc(r.tcl):''}</small></span><b>${Number(r.overall)||0}%</b></li>`).join('')}</ul><button class="btn ghost sm" data-act="clear">Hapus riwayat</button>`:''}</aside>
  </div></section>
  <section class="band src"><div class="wrap"><h2>Acuan format soal</h2><p class="small">Tipe soal, durasi, dan cara kerja aplikasi ini disusun berdasarkan sumber berikut.</p><ol class="srcl">${SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a><span>${s[2]}</span></li>`).join('')}</ol></div></section>`;
 }
@@ -343,14 +364,14 @@ function intro(){
  const t=T();
  return `${top()}<section class="band" style="flex:1"><div class="wrap intro"><div>
  <h1>${t.name}</h1><p class="lead">${t.desc}</p>
- <dl class="facts"><div><dt>Tes</dt><dd>${S.ti+1} dari ${S.run.length}</dd></div><div><dt>${t.likert?'Pernyataan':'Soal'}</dt><dd>${t.n}</dd></div><div><dt>Waktu</dt><dd>${t.min} menit</dd></div><div><dt>Jenis</dt><dd>${t.kind}</dd></div></dl>
- <p class="note">${t.tip} Waktu mulai berjalan saat Anda menekan tombol di bawah.</p><button class="btn" data-act="begin">Mulai tes</button></div>
+ <dl class="facts"><div><dt>Tes</dt><dd>${S.ti+1} dari ${S.run.length}</dd></div><div><dt>${t.likert?'Pernyataan':'Soal'}</dt><dd>${t.n}</dd></div><div><dt>Waktu</dt><dd>${S.tc.mode==='q'?S.tc.sec+' detik per soal':S.tc.mode==='none'?'Bebas':Math.round(t.min*S.tc.mult)+' menit'}</dd></div><div><dt>Jenis</dt><dd>${t.kind}</dd></div></dl>
+ <p class="note">${t.tip}${S.tc.mode==='none'?'':' Waktu mulai berjalan saat Anda menekan tombol di bawah.'}</p><button class="btn" data-act="begin">Mulai tes</button></div>
  <div class="art">${dog}</div></div></section>`;
 }
 function quest(){
  const t=T(),p=S.plan[S.ti],oi=p.order[S.qi],q=t.qs[oi],n=p.order.length;
  const opts=t.likert?LK.map((l,i)=>({i:i+1,l})):p.perms[oi].map(i=>({i,l:q.o[i]}));
- return `<div class="qbar"><div class="qb-in">${logo}<b class="qt">${t.name}</b><span class="qc">${S.qi+1}/${n}</span><span id="tm" class="timer" aria-label="Sisa waktu">${fmt(S.ends-Date.now())}</span></div><div class="prog"><i style="width:${S.qi/n*100}%"></i></div></div>
+ return `<div class="qbar"><div class="qb-in">${logo}<b class="qt">${t.name}</b><span class="qc">${S.qi+1}/${n}</span><span id="tm" class="timer" aria-label="${S.tc.mode==='q'?'Sisa waktu soal ini':'Sisa waktu tes'}">${S.tc.mode==='none'?'Bebas':fmt(S.ends-Date.now())}</span></div><div class="prog"><i style="width:${S.qi/n*100}%"></i></div></div>
  <main class="band qmain"><div class="wrap qgrid">
   <div class="stem"><p class="qn">Pertanyaan ${S.qi+1} dari ${n}${t.likert?', pilih seberapa sesuai dengan diri Anda':q.ctx&&q.ctx[0]==='p'?', berdasarkan bacaan':''}</p>${q.ctx?`<div class="scroll">${CTX[q.ctx]}</div>`:''}<div class="qq">${q.q}</div></div>
   <div class="opts" role="radiogroup" aria-label="Pilihan jawaban">${opts.map((o,k)=>`<button type="button" class="opt" role="radio" aria-checked="${S.sel===o.i}" data-pick="${o.i}"><span class="key">${t.likert?o.i:'ABCDE'[k]}</span><span>${o.l}</span></button>`).join('')}</div>
@@ -361,8 +382,8 @@ function quest(){
 function done(){
  const t=T(),p=S.plan[S.ti],a=S.ans[t.id]||[],n=p.order.length,got=p.order.filter(i=>a[i]!=null).length,last=S.ti===S.run.length-1,nx=last?null:byId(S.run[S.ti+1]);
  return `${top()}<section class="band" style="flex:1"><div class="wrap intro"><div>
- <h1>${S.timeout?'Waktu habis':'Tes selesai'}</h1><p class="lead">${t.name}: ${got} dari ${n} soal dijawab.${S.timeout?' Soal yang belum dijawab dihitung kosong.':''}</p>
- ${last?`<p>Itu tes terakhir. Hasil lengkap dan pembahasan sudah siap.</p><button class="btn" data-act="finish">Lihat hasil</button>`:`<dl class="facts"><div><dt>Berikutnya</dt><dd>${nx.name}</dd></div><div><dt>Waktu</dt><dd>${nx.min} menit</dd></div></dl><p class="note">Ambil napas dulu. Waktu tes berikutnya baru berjalan setelah Anda menekan Mulai tes.</p><button class="btn" data-act="cont">Lanjut ke tes berikutnya</button>`}
+ <h1>${S.timeout?'Waktu habis':'Tes selesai'}</h1><p class="lead">${t.name}: ${got} dari ${n} soal dijawab.${S.timeout?' Soal yang belum dijawab dihitung kosong.':''}${S.qto?` ${S.qto} soal lewat karena waktunya habis.`:''}</p>
+ ${last?`<p>Itu tes terakhir. Hasil lengkap dan pembahasan sudah siap.</p><button class="btn" data-act="finish">Lihat hasil</button>`:`<dl class="facts"><div><dt>Berikutnya</dt><dd>${nx.name}</dd></div><div><dt>Waktu</dt><dd>${S.tc.mode==='q'?S.tc.sec+' dtk/soal':S.tc.mode==='none'?'Bebas':Math.round(nx.min*S.tc.mult)+' menit'}</dd></div></dl><p class="note">Minum air dulu. Waktu tes berikutnya baru berjalan setelah Anda menekan Mulai tes.</p><button class="btn" data-act="cont">Lanjut ke tes berikutnya</button>`}
  </div><div class="art">${dog}</div></div></section>`;
 }
 function score(){
@@ -370,53 +391,57 @@ function score(){
  const overall=per.length?Math.round(per.reduce((s,x)=>s+x.p,0)/per.length):null;
  const bt=byId('big5'),ba=S.ans.big5;
  const traits=S.run.includes('big5')?Object.keys(TR).map(k=>{const v=bt.qs.map((q,i)=>q.t===k&&ba&&ba[i]!=null?(q.r?6-ba[i]:ba[i]):null).filter(x=>x!=null);return{k,p:v.length?Math.round((v.reduce((a,b)=>a+b,0)/v.length-1)/4*100):null}}):[];
- return{per,overall,traits,flags:S.flags,date:now(),name:S.name,k:S.run.length};
+ return{per,overall,traits,flags:S.flags,date:now(),name:S.name,k:S.run.length,tcl:tcText()};
 }
 function result(){
  const r=S.res,b=r.overall==null?['Profil saja','Tidak ada tes bernilai yang dipilih']:band(r.overall);
  const rev=S.run.map((id,k)=>({t:byId(id),p:S.plan[k]})).filter(x=>!x.t.likert).map(({t,p})=>{const a=S.ans[t.id]||[],pr=r.per.find(x=>x.id===t.id),cx=[...new Set(p.order.map(i=>t.qs[i].ctx).filter(Boolean))];return `<details><summary>${t.name}: ${pr.c} dari ${pr.n} benar</summary>${cx.map(c=>`<div class="scroll" style="margin-top:12px">${CTX[c]}</div>`).join('')}<ol class="rv">${p.order.map(i=>{const q=t.qs[i],v=a[i],ok=v===q.a;return `<li><span class="st ${v==null?'sk':ok?'ok':'no'}">${v==null?'Kosong':ok?'Benar':'Salah'}</span>${q.c?`<span class="ct">${q.c}</span>`:''}<div style="margin-top:6px;font-weight:700">${q.q}</div>${v!=null&&!ok?`<p>Jawaban Anda: ${q.o[v]}</p>`:''}<p>Kunci: <b>${q.o[q.a]}</b></p><p class="why">${q.x}</p></li>`}).join('')}</ol></details>`}).join('');
  const scored=r.per.length;
  return `${top()}<section class="hero band"><div class="wrap res-top">
-  <div><h1>Hasil asesmen ${esc(r.name)}</h1><p class="lead">${esc(r.date)}. ${scored?`Skor total adalah rata-rata ${scored} tes dengan bobot sama.`:''}${r.traits.length?' Tes gaya kerja tidak dinilai benar atau salah.':''}</p><div class="chips"><span class="chip">${b[0]}</span><span class="chip">Integritas: ${tier(r.flags)} (${r.flags}× keluar halaman)</span></div></div>
+  <div><h1>Rapor ${esc(r.name)}</h1><p class="lead">${esc(r.date)}, ${esc(r.tcl)}. ${scored?`Skor total adalah rata-rata ${scored} tes dengan bobot sama.`:''}${r.traits.length?' Tes gaya kerja tidak dinilai benar atau salah.':''}</p><div class="chips"><span class="chip">${b[0]}</span><span class="chip">Kabur dari tab: ${r.flags}× (${tier(r.flags)})</span></div></div>
   <div class="big"><span class="num">${r.overall==null?'–':r.overall}<small>${r.overall==null?'':'%'}</small></span><span>${b[1]}</span></div>
  </div></section>
  <section class="band"><div class="wrap grid2">
-  <div>${scored?`<h2>Skor per tes</h2><div class="bars">${r.per.map(x=>`<div class="bar"><span class="bl">${x.name}</span><span class="bv">${x.p}%</span><span class="bt"><i class="${x.p>=80?'hi':x.p<60?'lo':''}" style="width:${Math.max(x.p,1)}%"></i></span><small>${x.c} dari ${x.n} benar${x.sk?`, ${x.sk} kosong`:''}. ${band(x.p)[0]}.</small></div>`).join('')}</div><p class="small">Ambang latihan: 80% ke atas kuat, 60–79% cukup. Ini ambang simulasi, bukan standar resmi perusahaan mana pun.</p>`:''}</div>
+  <div>${scored?`<h2>Skor per tes</h2><div class="bars">${r.per.map(x=>`<div class="bar"><span class="bl">${x.name}</span><span class="bv">${x.p}%</span><span class="bt"><i class="${x.p>=80?'hi':x.p<60?'lo':''}" style="width:${Math.max(x.p,1)}%"></i></span><small>${x.c} dari ${x.n} benar${x.sk?`, ${x.sk} kosong`:''}. ${band(x.p)[0]}.</small></div>`).join('')}</div><p class="small">Ambang latihan: 80% ke atas anjing pintar, 60–79% anjing baik. Ini ambang simulasi, bukan standar resmi mana pun.</p>`:''}</div>
   <div>${r.traits.length?`<h2>Profil gaya kerja</h2>${r.traits.map(x=>{const d=TR[x.k];return `<div class="tr"><b>${d[0]}</b>${x.p==null?' <span class="small">tidak dijawab</span>':''}<div class="poles"><span>${d[1]}</span><span>${d[2]}</span></div><div class="track">${x.p==null?'':`<i style="left:${x.p}%"></i>`}</div></div>`}).join('')}<p class="small">Diadaptasi dari Mini-IPIP (Donnellan dkk., 2006), empat pernyataan per dimensi. Hasilnya gambaran kasar; tidak ada posisi yang lebih baik dari yang lain.</p>`:''}</div>
  </div></section>
  <section class="band" style="padding-top:0"><div class="wrap">${rev?`<h2>Pembahasan</h2>${rev}`:''}
-  <div class="acts"><button class="btn" data-act="copy">Salin ringkasan</button><button class="btn ghost" data-act="again">Ulangi asesmen</button><span id="msg" role="status"></span></div></div></section>`;
+  <div class="acts"><button class="btn" data-act="copy">Salin ringkasan</button><button class="btn ghost" data-act="again">Ulangi ujian</button><span id="msg" role="status"></span></div></div></section>`;
 }
 const VIEWS={home,intro,q:quest,done,result};
 function render(){$('#app').innerHTML=VIEWS[S.scr]();}
 function go(){render();window.scrollTo(0,0);}
 function start(){
- const el=$('#nm');S.name=(el&&el.value.trim())||'Peserta';
+ const el=$('#nm');S.name=(el&&el.value.trim())||'Bruno';
+ const sx=$('#secx');if(sx){S.tc.sec=clampSec(sx.value);saveTc();}
  S.run=TESTS.filter(t=>S.on.includes(t.id)).map(t=>t.id);
  if(!S.run.length)return;
  S.plan=S.run.map(id=>{const t=byId(id),order=t.likert?rng(t.qs.length):shuf(rng(t.qs.length)).slice(0,t.n);return{order,perms:t.qs.map(q=>t.likert||q.fix?rng((q.o||[]).length):shuf(rng(q.o.length)))}});
  S.ans={};S.flags=0;S.ti=0;S.res=null;S.scr='intro';go();
 }
-function begin(){const t=T();S.ans[t.id]=Array(t.qs.length).fill(null);S.qi=0;S.sel=null;S.hid=false;S.timeout=false;S.ends=Date.now()+t.min*6e4;S.scr='q';go();}
+function begin(){const t=T(),m=S.tc.mode;S.ans[t.id]=Array(t.qs.length).fill(null);S.qi=0;S.sel=null;S.hid=false;S.timeout=false;S.qto=0;S.ends=m==='test'?Date.now()+t.min*S.tc.mult*6e4:m==='q'?Date.now()+S.tc.sec*1e3:0;S.scr='q';go();}
 function endT(to){S.timeout=to;S.sel=null;S.hid=false;S.scr='done';go();}
 function next(skip){
  const t=T(),p=S.plan[S.ti];S.ans[t.id][p.order[S.qi]]=skip?null:S.sel;S.sel=null;S.qi++;
- if(S.qi>=p.order.length)endT(false);else go();
+ if(S.qi>=p.order.length){endT(false);return}
+ if(S.tc.mode==='q')S.ends=Date.now()+S.tc.sec*1e3;
+ if(S.hid)render();else go();
 }
 function finish(){
- S.res=score();const h=hist();h.unshift({date:S.res.date,name:S.res.name,overall:S.res.overall??0,k:S.res.k});saveHist(h.slice(0,6));
+ S.res=score();const h=hist();h.unshift({date:S.res.date,name:S.res.name,overall:S.res.overall??0,k:S.res.k,tcl:S.res.tcl});saveHist(h.slice(0,6));
  S.scr='result';go();
 }
 function tick(){
- if(S.scr!=='q')return;
+ if(S.scr!=='q'||S.tc.mode==='none')return;
  const rem=S.ends-Date.now(),el=$('#tm');
- if(el){el.textContent=fmt(rem);el.classList.toggle('low',rem<60e3)}
- if(rem<=0)endT(true);
+ if(el){el.textContent=fmt(rem);el.classList.toggle('low',rem<(S.tc.mode==='q'?10e3:60e3))}
+ if(rem>0)return;
+ if(S.tc.mode==='q'){S.qto++;next(true);}else endT(true);
 }
 function msg(s){const m=$('#msg');if(m)m.textContent=s}
 function summary(){
  const r=S.res;
- return [`Hasil simulasi Test Anjing: ${r.name}`,r.date,r.overall==null?'':`Skor total: ${r.overall}% (${band(r.overall)[0]})`,...r.per.map(x=>`- ${x.name}: ${x.p}% (${x.c}/${x.n})`),...(r.traits.length?['Gaya kerja:',...r.traits.map(x=>`- ${TR[x.k][0]}: ${x.p==null?'tidak dijawab':x.p+'/100'}`)]:[]),`Integritas: ${tier(r.flags)} (${r.flags}x keluar halaman)`].filter(Boolean).join('\n');
+ return [`Rapor Test Anjing: ${r.name}`,r.date,`Mode waktu: ${r.tcl}`,r.overall==null?'':`Skor total: ${r.overall}% (${band(r.overall)[0]})`,...r.per.map(x=>`- ${x.name}: ${x.p}% (${x.c}/${x.n})`),...(r.traits.length?['Gaya kerja:',...r.traits.map(x=>`- ${TR[x.k][0]}: ${x.p==null?'tidak dijawab':x.p+'/100'}`)]:[]),`Kabur dari tab: ${r.flags}x (${tier(r.flags)})`].filter(Boolean).join('\n');
 }
 function pick(v){
  S.sel=v;
@@ -425,6 +450,8 @@ function pick(v){
 }
 document.addEventListener('click',e=>{
  const p=e.target.closest('[data-pick]');if(p){pick(+p.dataset.pick);return}
+ const tm=e.target.closest('[data-tcm],[data-mult],[data-sec]');
+ if(tm){const k=['tcm','mult','sec'].find(x=>tm.dataset[x]!=null),v=tm.dataset[k];if(k==='tcm')S.tc.mode=v;else if(k==='mult')S.tc.mult=+v;else S.tc.sec=clampSec(v);saveTc();rehome(`[data-${k}="${v}"]`);return}
  const b=e.target.closest('[data-act]');if(!b)return;
  const a=b.dataset.act;
  if(a==='begin')begin();
@@ -437,10 +464,12 @@ document.addEventListener('click',e=>{
  else if(a==='clear'){saveHist([]);render();}
  else if(a==='copy'){try{navigator.clipboard.writeText(summary()).then(()=>msg('Ringkasan tersalin.'),()=>msg('Browser menolak menyalin.'))}catch(err){msg('Browser menolak menyalin.')}}
 });
+function rehome(sel){const y=window.scrollY;render();window.scrollTo(0,y);const f=document.querySelector(sel);if(f)f.focus();}
 document.addEventListener('change',e=>{
+ if(e.target.id==='secx'){S.tc.sec=clampSec(e.target.value);saveTc();rehome('#secx');return}
  const c=e.target.closest('[data-tsel]');if(!c)return;
  const id=c.dataset.tsel;S.on=c.checked?[...new Set([...S.on,id])]:S.on.filter(x=>x!==id);
- const y=window.scrollY;render();window.scrollTo(0,y);const f=document.getElementById('c-'+id);if(f)f.focus();
+ rehome('#c-'+id);
 });
 document.addEventListener('input',e=>{if(e.target.id==='nm')S.name=e.target.value;});
 document.addEventListener('submit',e=>{e.preventDefault();start();});
@@ -458,7 +487,7 @@ document.addEventListener('copy',e=>{if(S.scr==='q')e.preventDefault()});
 document.addEventListener('contextmenu',e=>{if(S.scr==='q')e.preventDefault()});
 setInterval(tick,250);
 window.claude?.hot?.snapshot?.(()=>S);
-const boot=d=>{if(d&&d.v===2)Object.assign(S,d);if(S.scr==='result'&&!S.res)S.scr='home';render();tick();};
+const boot=d=>{if(d&&d.v===3)Object.assign(S,d);if(S.scr==='result'&&!S.res)S.scr='home';render();tick();};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
