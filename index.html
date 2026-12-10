@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Test Anjing</title>
-<meta name="claude:search" content="Test Anjing adalah aplikasi tes online bertema anjing. Peserta memilih tes, mengatur kontrol waktu per tes atau per soal, lalu menjawab soal acak berbahasa Inggris satu per layar, dengan tombol keluar ke beranda: numerik, berpikir kritis, verbal, ketelitian, kepemimpinan, bisnis, dan kepribadian Big Five. Rapor tampil langsung dengan skor, profil, dan pembahasan. Tampilannya mirip platform asesmen online, berwarna bola tenis dengan maskot anjing.">
+<meta name="claude:search" content="Test Anjing adalah aplikasi tes online bertema anjing. Peserta memilih tes, mengatur kontrol waktu per tes atau per soal, lalu menjawab soal acak berbahasa Inggris satu per layar, dengan tombol keluar ke beranda: numerik, berpikir kritis, verbal, ketelitian, kepemimpinan, bisnis, dan kepribadian Big Five. Angka soal hitungan berubah tiap percobaan, dan pembahasan muncul setiap paket selesai. Tampilannya mirip platform asesmen online, berwarna bola tenis dengan maskot anjing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -160,7 +160,20 @@ summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32px}
 .st.ok{background:var(--ok);color:#fff}
 .st.no{background:var(--coral);color:#fff}
 .st.sk{background:var(--line);color:var(--ink)}
-.ct{font-size:13px;color:var(--mute);font-weight:600}
+.ct{font-size:13px;color:var(--mute);font-weight:600;margin-right:10px}
+.rq{margin-top:8px;font-weight:700}
+.rq .cmp{font-weight:500}
+details.cx{border:0;padding:8px 0 0}
+details.cx summary{font-size:14px;font-weight:600;min-height:28px;color:var(--mute)}
+details.cx .dt{margin:8px 0 0;font-size:14px}
+details.cx .psg{margin:8px 0 0}
+.togs{display:grid;gap:10px;margin-bottom:12px}
+.tog{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
+.tog:has(input:checked){border-color:var(--ink);background:color-mix(in srgb,var(--ball) 22%,var(--bg))}
+.tog input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ink);flex:none;cursor:pointer}
+.tog b{display:block}
+.tog small{display:block;color:var(--mute);font-size:14px}
+.lnk{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
 #msg{font-weight:600}
 @media(max-width:760px){.hero-in,.grid2,.intro,.qgrid,.res-top{grid-template-columns:minmax(0,1fr)}.big{text-align:left}.art{min-height:220px}.art svg{width:min(80%,300px)}.qf-in .btn{flex:1}.qb-in .qt{font-size:15px}.nav .sub{font-size:13px}}
@@ -187,22 +200,22 @@ p2:'<div class="psg"><b>Passage</b>This year’s employee engagement survey was 
 
 const TESTS=[
 {id:'num',name:'Penalaran numerik',kind:'Kognitif',min:12,draw:10,desc:'Hitungan bisnis, estimasi cepat, rasio, deret angka, dan membaca tabel data.',tip:'Kalkulator dan kertas coretan boleh dipakai. Beberapa soal memakai tabel; baca judul kolomnya dengan teliti.',qs:[
-{ctx:'t1',q:'Which region recorded the highest sales growth (in percent) from 2024 to 2025?',o:['Java','Sumatra','Kalimantan','Sulawesi'],a:2,x:'Kalimantan grew (50 − 40) ÷ 40 = 25%. Java grew 15%, Sumatra 10%, and Sulawesi fell 10%.'},
-{ctx:'t1',q:'What percentage of the total 2025 target was achieved by total 2025 sales?',o:['96.5%','98.3%','101.8%','112.4%'],a:1,x:'Total 2025 sales = 281; total target = 145 + 63 + 45 + 33 = 286. 281 ÷ 286 = 98.3%. 112.4% is the growth of 2025 over 2024.'},
-{ctx:'t1',q:'What share of total 2025 sales came from Java?',o:['47.9%','48.0%','49.1%','50.6%'],a:2,x:'138 ÷ 281 = 49.1%. 48.0% is Java’s share in 2024 (120 ÷ 250).'},
-{ctx:'t1',q:'Sulawesi wants to return to its 2024 sales level in 2026. What is the minimum growth needed from its 2025 figure?',o:['9.1%','10.0%','11.1%','12.5%'],a:2,x:'Going from 27 to 30 requires 3 ÷ 27 = 11.1%. A 10% fall is not recovered by a 10% rise because the base is smaller.'},
-{ctx:'t2',q:'In which quarter was the share of tickets resolved within 24 hours highest?',o:['Q1','Q2','Q3','Q4'],a:2,x:'Q1 80%, Q2 85%, Q3 3,960 ÷ 4,500 = 88%, Q4 80%.'},
-{ctx:'t2',q:'What was the service cost per ticket received in Q4?',o:['Rp 120,000','Rp 130,000','Rp 144,000','Rp 162,500'],a:1,x:'Rp 780 million ÷ 6,000 tickets = Rp 130,000. Rp 162,500 comes from dividing by resolved tickets; Rp 144,000 is the Q3 figure.'},
-{ctx:'t2',q:'What was the average cost per ticket received for the whole of 2025?',o:['Rp 130,000','Rp 139,900','Rp 141,000','Rp 150,000'],a:1,x:'Total cost Rp 2,728 million ÷ 19,500 tickets = Rp 139,900. Rp 141,000 is the simple average of the four quarters, which ignores differences in volume.'},
-{q:'Operating costs rose 20% in year one and then fell 20% in year two. Compared with the starting level, costs are now…',o:['The same','4% lower','4% higher','2% lower'],a:1,x:'1.20 × 0.80 = 0.96, so costs are 4% below the starting level.'},
-{q:'A 12-person team is scheduled to finish a project in 30 days. After 10 days, 4 people are moved to another project. At the same productivity per person, what is the total project duration?',o:['35 days','40 days','45 days','50 days'],a:1,x:'Workload = 12 × 30 = 360 person-days. After 10 days, 240 person-days remain for 8 people, i.e. 30 more days. Total 10 + 30 = 40 days.'},
-{q:'A unit’s budget is Rp 2.4 billion: 35% for personnel, 25% for technology, and the rest split equally between training and marketing. What is the training budget?',o:['Rp 420 million','Rp 480 million','Rp 600 million','Rp 960 million'],a:1,x:'Remainder = 100% − 35% − 25% = 40%; half of that is 20%. 20% × Rp 2.4 billion = Rp 480 million.'},
-{q:'An Rp 800 million automation investment saves Rp 25 million per month. What is the payback period, ignoring interest?',o:['24 months','30 months','32 months','36 months'],a:2,x:'Rp 800 million ÷ Rp 25 million = 32 months.'},
-{q:'Your unit had 240 employees at the start of the year and 252 at the end. During the year 36 people left. What is the turnover rate based on average headcount?',o:['14.3%','14.6%','15.0%','20.0%'],a:1,x:'Average headcount = (240 + 252) ÷ 2 = 246. 36 ÷ 246 = 14.6%.'},
-{q:'Without a calculator, the closest estimate of 19.8% × Rp 4.96 billion is…',o:['Rp 0.8 billion','Rp 1.0 billion','Rp 1.2 billion','Rp 2.5 billion'],a:1,x:'Round to 20% × Rp 5 billion = Rp 1 billion. The exact value is about Rp 0.98 billion.'},
-{q:'What is the next number in the series 2, 6, 12, 20, 30, …?',o:['40','42','44','48'],a:1,x:'The differences rise by 2 each step: 4, 6, 8, 10, then 12. So 30 + 12 = 42.'},
-{q:'The ratio of permanent to contract staff in your unit is 5 : 3, with 96 people in total. If 12 contract staff are made permanent, the new ratio is…',o:['2 : 1','3 : 1','5 : 2','4 : 1'],a:1,x:'Initially 60 permanent and 36 contract. Afterwards 72 permanent and 24 contract, or 3 : 1.'},
-{q:'A USD 250,000 contract was budgeted at Rp 15,800 per dollar. At payment the rate is Rp 16,300. What is the additional cost in rupiah?',o:['Rp 12.5 million','Rp 125 million','Rp 250 million','Rp 1.25 billion'],a:1,x:'Rate difference Rp 500 × USD 250,000 = Rp 125,000,000.'}
+{g:'regGrowth'},
+{g:'regAch'},
+{g:'regShare'},
+{g:'regRecover'},
+{g:'csBest'},
+{g:'csQ4'},
+{g:'csAvg'},
+{g:'updown'},
+{g:'team'},
+{g:'budget'},
+{g:'payback'},
+{g:'turnover'},
+{g:'estimate'},
+{g:'series'},
+{g:'ratio'},
+{g:'fx'}
 ]},
 {id:'crit',name:'Berpikir kritis',kind:'Kognitif',min:12,draw:10,desc:'Silogisme, urutan dan susunan, sebab-akibat, asumsi, kekeliruan penalaran, dan menilai kekuatan argumen.',tip:'Jawab hanya berdasarkan informasi di soal, bukan pengetahuan atau pengalaman pribadi Anda.',qs:[
 {q:'All senior managers in Division A have completed the leadership programme. Some programme participants come from Division B. Rina is a senior manager in Division A. Which statement must be true?',o:['Rina comes from Division B','Rina has completed the leadership programme','All programme participants are senior managers','No participant from Division B is a senior manager'],a:1,x:'Rina belongs to “all senior managers in Division A”, so she must have completed the programme. The other statements are not supported by the premises.'},
@@ -267,15 +280,15 @@ const TESTS=[
 {c:'Crisis management',q:'The customer service system has been down for three hours at peak time, and complaints are flooding social media. What is your best step as unit head?',o:['Wait until the system is restored before informing the public','Keep the technical team focused on recovery, appoint one spokesperson for regular customer updates, and run a root-cause analysis once service is restored','Ask all staff to answer complaints individually without coordination','First find out who is responsible for the outage'],a:1,x:'In a crisis: restore service, communicate with one voice regularly, then learn from the root cause. Looking for someone to blame mid-crisis slows recovery.'}
 ]},
 {id:'biz',name:'Penilaian bisnis & strategi',kind:'Business judgment',min:12,draw:8,desc:'Keputusan bisnis: biaya total, titik impas, ROI, margin, sunk cost, prioritas, risiko, dan pemangku kepentingan.',tip:'Beberapa soal butuh hitungan singkat. Pilih jawaban yang paling bisa Anda pertanggungjawabkan di depan direksi.',qs:[
-{q:'Two system vendors offer equivalent features. Vendor A: a one-off licence of Rp 500 million plus maintenance of Rp 50 million a year. Vendor B: a subscription of Rp 160 million a year. Over 5 years without discounting, which is cheaper?',o:['Vendor A, by Rp 50 million','Vendor B, by Rp 50 million','They cost the same','Vendor A, by Rp 300 million'],a:0,x:'A = 500 + 5 × 50 = Rp 750 million. B = 5 × 160 = Rp 800 million. A is Rp 50 million cheaper. Rp 300 million comes from forgetting maintenance.'},
-{q:'Your unit’s revenue grew 8% this year, but its market share fell from 20% to 18%. Roughly how much did the overall market grow?',o:['8%','10%','12%','20%'],a:3,x:'Market size = revenue ÷ share. Before: 1 ÷ 0.20 = 5. Now: 1.08 ÷ 0.18 = 6. The market grew 20%, far faster than your unit.'},
+{g:'vendor'},
+{g:'market'},
 {q:'A digital transformation project is 4 months late and has used 70% of its budget, but only 40% of the scope is complete. The sponsor wants to continue “because we’ve already spent so much”. What is your best recommendation?',o:['Continue as planned, since the money spent would be wasted if you stop','Stop immediately to prevent bigger losses','Re-evaluate based on the remaining cost and future benefits, then continue, rescope or stop accordingly','Add 30% to the budget so the project can finish'],a:2,x:'Money already spent (sunk cost) is irrelevant to the decision. What matters is the additional cost against the benefits still achievable.'},
-{q:'Your product’s contribution margin is 30% of its selling price. If the price is cut by 10%, what is the minimum volume increase needed to keep total contribution unchanged?',o:['10%','30%','33%','50%'],a:3,x:'Say price 100, variable cost 70, margin 30. The new price is 90, so margin per unit is 20. Volume must be 30 ÷ 20 = 1.5 times, an increase of 50%.'},
+{g:'pricecut'},
 {q:'Your cross-divisional initiative needs committee approval, and an influential division head appears sceptical. What is the best step before the committee meeting?',o:['Bring as much data as possible to the meeting to rebut the objections','Meet them privately, understand their concerns and their division’s interests, then adjust the proposal where it makes sense','Ask your director to put pressure on the division head','Postpone the initiative until they change their mind'],a:1,x:'Stakeholder support is built before the formal forum by understanding their interests. Rebutting them in public tends to harden opposition.'},
 {q:'One supplier provides 70% of your critical components. Its performance is good, but there are reports it is in financial difficulty. What is the most appropriate step?',o:['No action is needed while deliveries remain on time','Terminate the contract at once and switch suppliers','Increase safety stock, start qualifying a second supplier gradually, and monitor the supplier’s situation','Ask the supplier for a price cut to compensate for the risk'],a:2,x:'Concentration risk is managed step by step: short-term mitigation through safety stock, plus diversification, without dropping a supplier that is still performing.'},
 {q:'Your sales team reached 105% of its revenue target, but the average discount rose from 5% to 18%. The most accurate conclusion is…',o:['Performance is excellent; pay the full bonus under the scheme','The quality of revenue has fallen; review the discount policy and an incentive scheme based solely on revenue','High discounts are normal because the market is weak','Lower next year’s revenue target'],a:1,x:'Revenue up while discounts surge means margin is being eroded. Revenue-only incentives encourage discounting, so margin should be built into the scheme.'},
-{q:'A product line has fixed costs of Rp 600 million a year. The selling price is Rp 200,000 per unit and the variable cost is Rp 120,000 per unit. What is the break-even volume?',o:['3,000 units','5,000 units','7,500 units','12,000 units'],a:2,x:'Contribution per unit is Rp 80,000. Rp 600 million ÷ Rp 80,000 = 7,500 units.'},
-{q:'Project B requires an investment of Rp 400 million and earns Rp 150 million a year for 5 years. What is its simple 5-year ROI (net profit ÷ investment)?',o:['37.5%','50%','87.5%','187.5%'],a:2,x:'Total earnings 5 × 150 = Rp 750 million. Net profit 750 − 400 = Rp 350 million. 350 ÷ 400 = 87.5%.'},
+{g:'breakeven'},
+{g:'roi'},
 {q:'Your unit sells a subscription product and wants to measure customer loyalty. Which indicator is most appropriate?',o:['Number of calls to the service centre','Customer retention or churn rate','Average call duration','Number of social media followers'],a:1,x:'In a subscription model, loyalty shows most directly in how many customers stay or leave.'},
 {q:'Making a component in-house costs Rp 80,000 per unit: Rp 50,000 variable cost and Rp 30,000 of allocated fixed cost that remains even if production stops. A supplier offers Rp 65,000 per unit. Financially, in the short term, the right decision is…',o:['Buy from the supplier, saving Rp 15,000 per unit','Keep making it in-house, because the avoidable cost is only Rp 50,000 per unit','There is no difference','Buy from the supplier, saving Rp 30,000 per unit'],a:1,x:'The Rp 30,000 fixed cost remains whatever you decide. Compare Rp 50,000 (make) with Rp 65,000 (buy): making is Rp 15,000 per unit cheaper.'},
 {q:'Four initiatives with estimated impact and effort: A high impact, low effort; B high impact, high effort; C low impact, low effort; D low impact, high effort. Resources are limited. What is the most sensible order of priority?',o:['A, then B; C if capacity remains; D not at all','B, then A, C and D','C and A first because they are quick, then D','Do them all at the same time'],a:0,x:'Start with the quick win (A), continue with the high-value major project (B), fill spare capacity with C, and drop D, which is costly but low-impact.'},
@@ -306,6 +319,56 @@ const TESTS=[
 ]}
 ];
 TESTS.forEach(t=>{t.n=t.likert?t.qs.length:Math.min(t.draw,t.qs.length)});
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rng=n=>[...Array(n).keys()];
+
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const fm=n=>Math.round(n).toLocaleString('en-US');
+const pn=x=>String(+(+x).toFixed(2));
+const pc=x=>x.toFixed(1)+'%';
+const rp=m=>m>=1000?`Rp ${pn(m/1000)} billion`:`Rp ${pn(m)} million`;
+const r100=n=>Math.round(n/100)*100;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const mk=(q,ok,ds,x,ex)=>{const o=[ok];ds.forEach(d=>{if(!o.includes(d))o.push(d)});return o.length>=4?Object.assign({q,o:o.slice(0,4),a:0,x},ex||{}):null};
+function regions(){
+ const nm=['Java','Sumatra','Kalimantan','Sulawesi'],base=[20*ri(5,7),20*ri(3,4),20*ri(2,3),20*ri(1,2)],up=shuf([5,10,15,20,25,30]).slice(0,3),rt=[...up,pk([-20,-15,-10,-5])];
+ const R=nm.map((n,i)=>{const y1=base[i],y2=y1*(100+rt[i])/100;return{n,y1,y2,g:rt[i],t:y2+pk([-9,-7,-6,-4,-3,3,4,6,8])}});
+ const sum=k=>R.reduce((s,r)=>s+r[k],0);
+ return{R,s1:sum('y1'),s2:sum('y2'),st:sum('t'),html:`<table class="dt"><caption>Sales by region (Rp billion)</caption><thead><tr><th>Region</th><th>2024</th><th>2025</th><th>2025 target</th></tr></thead><tbody>${R.map(r=>`<tr><td>${r.n}</td><td>${r.y1}</td><td>${r.y2}</td><td>${r.t}</td></tr>`).join('')}</tbody></table>`};
+}
+function cserv(){
+ const rates=shuf([76,80,82,85,88,90]).slice(0,4);
+ const R=['Q1','Q2','Q3','Q4'].map((n,i)=>{const T=500*ri(7,13),cpt=pk([110,120,130,140,150,160]);return{n,T,res:T*rates[i]/100,rate:rates[i],cpt,C:T*cpt/1000}});
+ const sum=k=>R.reduce((s,r)=>s+r[k],0);
+ return{R,sT:sum('T'),sR:sum('res'),sC:sum('C'),html:`<table class="dt"><caption>Customer service, 2025</caption><thead><tr><th>Quarter</th><th>Tickets received</th><th>Resolved ≤ 24 h</th><th>Cost (Rp million)</th></tr></thead><tbody>${R.map(r=>`<tr><td>${r.n}</td><td>${fm(r.T)}</td><td>${fm(r.res)}</td><td>${fm(r.C)}</td></tr>`).join('')}</tbody></table>`};
+}
+const GEN={
+regGrowth(){const D=regions(),b=D.R.reduce((m,r)=>r.g>m.g?r:m);return mk('Which region recorded the highest sales growth (in percent) from 2024 to 2025?',b.n,D.R.filter(r=>r!==b).map(r=>r.n),`Growth = (2025 − 2024) ÷ 2024. ${D.R.map(r=>`${r.n} ${r.g>0?'+':''}${r.g}%`).join(', ')}. Compare percentage change, not the absolute increase.`,{ctx:D.html})},
+regAch(){const D=regions(),v=D.s2/D.st*100;return mk('What percentage of the total 2025 target was achieved by total 2025 sales?',pc(v),[pc(D.st/D.s2*100),pc(D.s2/D.s1*100),pc(v+2.3)],`Total 2025 sales = ${D.s2}; total target = ${D.st}. ${D.s2} ÷ ${D.st} = ${pc(v)}. ${pc(D.s2/D.s1*100)} would compare 2025 with 2024, not with the target.`,{ctx:D.html})},
+regShare(){const D=regions(),J=D.R[0],v=J.y2/D.s2*100;return mk('What share of total 2025 sales came from Java?',pc(v),[pc(J.y1/D.s1*100),pc(J.y2/D.st*100),pc(v+1.6)],`${J.y2} ÷ ${D.s2} = ${pc(v)}. ${pc(J.y1/D.s1*100)} is Java’s share in 2024 (${J.y1} ÷ ${D.s1}).`,{ctx:D.html})},
+regRecover(){const D=regions(),S=D.R[3],v=(S.y1/S.y2-1)*100;return mk('Sulawesi wants to return to its 2024 sales level in 2026. What minimum growth is needed from its 2025 figure?',pc(v),[pc(-S.g),pc(v+1.4),pc(v+2.9)],`From ${S.y2} back to ${S.y1} needs (${S.y1} − ${S.y2}) ÷ ${S.y2} = ${pc(v)}. A ${-S.g}% fall is not recovered by a ${-S.g}% rise, because the base is now smaller.`,{ctx:D.html})},
+csBest(){const D=cserv(),b=D.R.reduce((m,r)=>r.rate>m.rate?r:m);return mk('In which quarter was the share of tickets resolved within 24 hours highest?',b.n,D.R.filter(r=>r!==b).map(r=>r.n),`Resolved ÷ received: ${D.R.map(r=>`${r.n} ${r.rate}%`).join(', ')}.`,{ctx:D.html})},
+csQ4(){const D=cserv(),Q=D.R[3];return mk('What was the service cost per ticket received in Q4?',`Rp ${fm(Q.cpt*1000)}`,[`Rp ${fm(r100(Q.C*1e6/Q.res))}`,`Rp ${fm((Q.cpt+10)*1000)}`,`Rp ${fm(D.R[2].cpt*1000)}`],`Rp ${fm(Q.C)} million ÷ ${fm(Q.T)} tickets = Rp ${fm(Q.cpt*1000)}. Dividing by resolved tickets instead (${fm(Q.res)}) gives a higher, wrong figure.`,{ctx:D.html})},
+csAvg(){const D=cserv(),w=r100(D.sC*1e6/D.sT),s=r100(D.R.reduce((a,r)=>a+r.cpt,0)/4*1000);return mk('What was the average cost per ticket received for the whole of 2025 (to the nearest Rp 100)?',`Rp ${fm(w)}`,[`Rp ${fm(s)}`,`Rp ${fm(D.R[3].cpt*1000)}`,`Rp ${fm(r100(D.sC*1e6/D.sR))}`],`Total cost Rp ${fm(D.sC)} million ÷ ${fm(D.sT)} tickets ≈ Rp ${fm(w)}. The simple average of the four quarters (Rp ${fm(s)}) ignores differences in volume.`,{ctx:D.html})},
+updown(){const p=pk([10,15,20,25,30]),d=p*p/100;return mk(`Operating costs rose ${p}% in year one and then fell ${p}% in year two. Compared with the starting level, costs are now…`,`${pn(d)}% lower`,['The same',`${pn(d)}% higher`,`${pn(d/2)}% lower`],`${pn(1+p/100)} × ${pn(1-p/100)} = ${pn((1+p/100)*(1-p/100))}, so costs are ${pn(d)}% below the starting level. A rise and a fall of the same percentage never cancel out.`)},
+team(){for(let i=0;i<200;i++){const N=ri(8,16),D=ri(20,40),k=ri(5,Math.floor(D/2)),m=ri(2,Math.floor(N/3)),rem=N*(D-k);if(rem%(N-m))continue;const more=rem/(N-m),tot=k+more;return mk(`A ${N}-person team is scheduled to finish a project in ${D} days. After ${k} days, ${m} people are moved to another project. At the same productivity per person, what is the total project duration?`,`${tot} days`,[`${D+m} days`,`${tot+5} days`,`${tot-3} days`],`Workload = ${N} × ${D} = ${N*D} person-days. After ${k} days, ${rem} person-days remain for ${N-m} people: ${rem} ÷ ${N-m} = ${more} more days. Total ${k} + ${more} = ${tot} days.`)}return null},
+budget(){const B=pk([1200,1800,2400,3000,3600]),a=pk([30,35,40]),b=pk([20,25]),rem=100-a-b,tr=B*rem/200;return mk(`A unit’s budget is ${rp(B)}: ${a}% for personnel, ${b}% for technology, and the rest split equally between training and marketing. What is the training budget?`,rp(tr),[rp(B*rem/100),rp(B*b/100),rp(tr+60)],`Remainder = 100% − ${a}% − ${b}% = ${rem}%; half of that is ${pn(rem/2)}%. ${pn(rem/2)}% × ${rp(B)} = ${rp(tr)}.`)},
+payback(){const S=pk([20,25,30,40,50]),M=pk([24,28,30,32,36,40]),I=S*M;return mk(`An automation investment of ${rp(I)} saves ${rp(S)} per month. What is the payback period, ignoring interest?`,`${M} months`,[`${M-4} months`,`${M+4} months`,`${M+6} months`],`${rp(I)} ÷ ${rp(S)} = ${M} months.`)},
+turnover(){const A=ri(180,320),B=A+pk([-18,-12,-8,8,12,16,24]),L=ri(20,55),av=(A+B)/2,v=L/av*100;return mk(`Your unit had ${A} employees at the start of the year and ${B} at the end. During the year ${L} people left. What is the turnover rate based on average headcount?`,pc(v),[pc(L/A*100),pc(L/B*100),pc(v+3)],`Average headcount = (${A} + ${B}) ÷ 2 = ${pn(av)}. ${L} ÷ ${pn(av)} = ${pc(v)}.`)},
+estimate(){const r=pk([10,20,25,50]),B=pk([2,4,5,8]),rr=r-pk([0.1,0.2,0.3]),bb=B-pk([0.02,0.04,0.06]),v=r/100*B;return mk(`Without a calculator, the closest estimate of ${pn(rr)}% × Rp ${pn(bb)} billion is…`,`Rp ${pn(v)} billion`,[`Rp ${pn(v*0.8)} billion`,`Rp ${pn(v*1.2)} billion`,`Rp ${pn(v*2.5)} billion`],`Round to ${r}% × Rp ${B} billion = Rp ${pn(v)} billion. The exact value is about Rp ${pn(rr/100*bb)} billion.`)},
+series(){const s=ri(1,6),d=ri(2,5),e=ri(1,3),T=[s];for(let i=1;i<6;i++)T.push(T[i-1]+d+(i-1)*e);const nx=T[5];return mk(`What is the next number in the series ${T.slice(0,5).join(', ')}, …?`,String(nx),[String(nx-e),String(nx+e),String(nx+d)],`The differences grow by ${e} each step: ${T.slice(1).map((v,i)=>v-T[i]).join(', ')}. ${T[4]} + ${nx-T[4]} = ${nx}.`)},
+ratio(){const[p,q]=pk([[5,3],[3,2],[4,3],[7,5],[5,2],[2,1]]),m=ri(6,14),P=p*m,Q=q*m;for(const k of shuf(rng(Q).slice(2))){const a=P+k,b=Q-k,g=gcd(a,b);if(b>0&&a/g<=9&&b/g<=9&&!(a/g===p&&b/g===q)){const A=a/g,Bq=b/g;return mk(`The ratio of permanent to contract staff in your unit is ${p} : ${q}, with ${P+Q} people in total. If ${k} contract staff are made permanent, the new ratio is…`,`${A} : ${Bq}`,[`${p} : ${q}`,`${A+1} : ${Bq}`,`${Bq} : ${A}`],`Initially ${P} permanent and ${Q} contract. Afterwards ${a} permanent and ${b} contract, which simplifies to ${A} : ${Bq}.`)}}return null},
+fx(){const U=pk([100,150,200,250,300,400,500])*1000,br=pk([15500,15600,15700,15800,15900]),d=ri(2,8)*100,m=U*d/1e6;return mk(`A USD ${fm(U)} contract was budgeted at Rp ${fm(br)} per dollar. At payment the rate is Rp ${fm(br+d)}. What is the additional cost in rupiah?`,rp(m),[rp(m/10),rp(m*10),rp(m/2)],`Rate difference Rp ${fm(d)} × USD ${fm(U)} = Rp ${fm(U*d)}, or ${rp(m)}.`)},
+vendor(){const L=pk([300,400,500,600]),M=pk([30,40,50,60]),Y=pk([3,4,5]),S=pk([100,120,140,160,180,200]),A=L+Y*M,B=Y*S;if(A===B)return null;const w=A<B?'A':'B',l=w==='A'?'B':'A',df=Math.abs(A-B);return mk(`Two system vendors offer equivalent features. Vendor A: a one-off licence of ${rp(L)} plus maintenance of ${rp(M)} a year. Vendor B: a subscription of ${rp(S)} a year. Over ${Y} years without discounting, which is cheaper?`,`Vendor ${w}, by ${rp(df)}`,[`Vendor ${l}, by ${rp(df)}`,'They cost the same',`Vendor ${L<B?'A':'B'}, by ${rp(Math.abs(L-B))}`],`A = ${L} + ${Y} × ${M} = ${rp(A)}. B = ${Y} × ${S} = ${rp(B)}. Vendor ${w} is cheaper by ${rp(df)}. Forgetting maintenance gives the wrong gap.`)},
+market(){const g=pk([4,6,8,10,12]),s0=pk([15,20,25,30]),dd=pk([1,2,3]),s1=s0-dd,mg=((1+g/100)/(s1/s0)-1)*100;return mk(`Your unit’s revenue grew ${g}% this year, but its market share fell from ${s0}% to ${s1}%. Roughly how much did the overall market grow?`,pc(mg),[pc(g),pc(g+dd),pc(dd/s0*100)],`Market size = revenue ÷ share. Before: 1 ÷ ${pn(s0/100)} = ${pn(100/s0)}. Now: ${pn(1+g/100)} ÷ ${pn(s1/100)} = ${pn((1+g/100)/(s1/100))}. The market grew ${pc(mg)}, faster than your unit.`)},
+pricecut(){const m=pk([20,25,30,40,50]),c=pk([5,10,15]);if(c>=m)return null;const v=c/(m-c)*100;return mk(`Your product’s contribution margin is ${m}% of its selling price. If the price is cut by ${c}%, what is the minimum volume increase needed to keep total contribution unchanged?`,pc(v),[pc(c),pc(c/m*100),pc(m)],`Say price 100, variable cost ${100-m}, margin ${m}. The new price is ${100-c}, so margin per unit is ${m-c}. Volume must be ${m} ÷ ${m-c} = ${pn(m/(m-c))} times, an increase of ${pc(v)}.`)},
+breakeven(){const F=pk([300,400,500,600,800,900]),u=pk([40,50,60,75,80,100]),P=pk([150,175,200,250,300]),V=P-u;if((F*1000)%u)return null;const be=F*1000/u;return mk(`A product line has fixed costs of ${rp(F)} a year. The selling price is Rp ${fm(P*1000)} per unit and the variable cost is Rp ${fm(V*1000)} per unit. What is the break-even volume?`,`${fm(be)} units`,[`${fm(F*1000/P)} units`,`${fm(F*1000/V)} units`,`${fm(be*1.5)} units`],`Contribution per unit = Rp ${fm(P*1000)} − Rp ${fm(V*1000)} = Rp ${fm(u*1000)}. ${rp(F)} ÷ Rp ${fm(u*1000)} = ${fm(be)} units.`)},
+roi(){const I=pk([300,400,500,600,800]),p=pk([100,125,150,175,200,250]),Y=pk([3,4,5]);if(Y*p<=I)return null;const r=(Y*p-I)/I*100;return mk(`Project B requires an investment of ${rp(I)} and earns ${rp(p)} a year for ${Y} years. What is its simple ${Y}-year ROI (net profit ÷ investment)?`,pc(r),[pc(Y*p/I*100),pc(p/I*100),pc(r/Y)],`Total earnings ${Y} × ${p} = ${rp(Y*p)}. Net profit ${Y*p} − ${I} = ${rp(Y*p-I)}. ${Y*p-I} ÷ ${I} = ${pc(r)}.`)}
+};
+const gen=g=>{for(let i=0;i<80;i++){const r=GEN[g]();if(r&&new Set(r.o).size===4)return r}return null};
+const qid=(t,e,i)=>t.id+'-'+(e.g?'g-'+e.g:i);
+const mat=(t,e,i)=>{const b=e.g?gen(e.g):e;if(!b)return null;const ck=b.ctx||'';return{id:qid(t,e,i),tid:t.id,q:b.q,o:b.o||[],a:b.a,x:b.x||'',c:b.c||'',ctx:CTX[ck]||ck,psg:ck[0]==='p'&&!!CTX[ck],lk:!!t.likert,t:b.t,r:b.r,perm:t.likert?[]:b.fix?rng(b.o.length):shuf(rng(b.o.length))}};
 
 const SRC=[
 ['TestGorilla: Numerical Reasoning test','https://www.testgorilla.com/test-library/cognitive-ability/numerical-reasoning/','Empat tipe soal numerik: komputasi, estimasi, penalaran, dan interpretasi data.'],
@@ -323,84 +386,98 @@ const SRC=[
 ['KantorKu: contoh soal asesmen','https://kantorku.id/blog/contoh-soal-assessment-promosi-jabatan','Jenis tes asesmen: manajerial, psikometri, studi kasus, wawancara STAR.']
 ];
 
-const S={v:4,scr:'home',name:'',on:TESTS.map(t=>t.id),run:[],ti:0,qi:0,sel:null,plan:[],ans:{},ends:0,flags:0,qto:0,hid:false,ask:false,timeout:false,res:null,tc:{mode:'test',sec:60,mult:1}};
-const HK='testanjing.v1.history',TK='testanjing.v1.tc';
+const S={v:5,scr:'home',name:'',on:TESTS.map(t=>t.id),pk:[],ti:0,qi:0,sel:null,ends:0,flags:0,qto:0,hid:false,ask:false,timeout:false,res:null,tc:{mode:'test',sec:60,mult:1},rnd:{order:true,fresh:true,mix:false}};
+const HK='testanjing.v1.history',TK='testanjing.v1.tc',RK='testanjing.v1.rnd',SK='testanjing.v1.seen';
 const clampSec=v=>Math.min(600,Math.max(10,Math.round(+v)||60));
-try{const v=JSON.parse(localStorage.getItem(TK));if(v&&['test','q','none'].includes(v.mode))S.tc={mode:v.mode,sec:clampSec(v.sec),mult:[0.75,1,1.5].includes(+v.mult)?+v.mult:1}}catch(e){}
-const saveTc=()=>{try{localStorage.setItem(TK,JSON.stringify(S.tc))}catch(e){}};
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+{const v=lsGet(TK);if(v&&['test','q','none'].includes(v.mode))S.tc={mode:v.mode,sec:clampSec(v.sec),mult:[0.75,1,1.5].includes(+v.mult)?+v.mult:1}}
+{const v=lsGet(RK);if(v&&typeof v==='object')S.rnd={order:v.order!==false,fresh:v.fresh!==false,mix:!!v.mix}}
+const seen=new Set((()=>{const v=lsGet(SK);return Array.isArray(v)?v.filter(x=>typeof x==='string'):[]})());
+const saveSeen=()=>lsSet(SK,[...seen]);
+const saveTc=()=>lsSet(TK,S.tc),saveRnd=()=>lsSet(RK,S.rnd);
+const hist=()=>{const v=lsGet(HK);return Array.isArray(v)?v:[]};
+const saveHist=h=>lsSet(HK,h);
 const tcText=()=>S.tc.mode==='q'?`${S.tc.sec} detik per soal`:S.tc.mode==='none'?'tanpa batas waktu':S.tc.mult===1?'waktu standar per tes':S.tc.mult<1?'waktu ketat per tes (×0,75)':'waktu longgar per tes (×1,5)';
 const tmin=t=>S.tc.mode==='q'?t.n*S.tc.sec/60:S.tc.mode==='none'?0:t.min*S.tc.mult;
 const tlabel=t=>S.tc.mode==='q'?`${S.tc.sec} dtk/soal`:S.tc.mode==='none'?'Bebas':`${Math.round(t.min*S.tc.mult)} mnt`;
-const hist=()=>{try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return[]}};
-const saveHist=h=>{try{localStorage.setItem(HK,JSON.stringify(h))}catch(e){}};
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const rng=n=>[...Array(n).keys()];
 const now=()=>{const d=new Date();return d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+', '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})};
 const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const byId=id=>TESTS.find(t=>t.id===id);
-const T=()=>byId(S.run[S.ti]);
+const P=()=>S.pk[S.ti];
 const band=p=>p>=80?['Anjing pintar','Dapat biskuit ekstra']:p>=60?['Anjing baik','Dapat biskuit']:['Perlu latihan lagi','Belum dapat biskuit'];
 const tier=f=>f===0?'tidak ada masalah':f<3?'ada beberapa catatan':'masalah besar';
+const unseenCount=t=>t.qs.filter((e,i)=>!seen.has(qid(t,e,i))).length;
 
 const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 11C7 13 6 22 9 27c4-1 6-8 6-15z" fill="#ff5b36"/><circle cx="17" cy="21" r="11" fill="currentColor"/><rect x="20" y="20" width="17" height="10" rx="5" fill="currentColor"/><circle cx="36" cy="22" r="2.6" fill="#ff5b36"/><circle cx="21" cy="17" r="1.8" fill="#fff"/></svg>';
 const dog='<svg viewBox="0 0 240 220" role="img" aria-label="Maskot anjing duduk"><ellipse cx="124" cy="211" rx="88" ry="8" fill="#16171a" opacity=".16"/><path d="M60 176C30 164 26 130 42 116" fill="none" stroke="#24211e" stroke-width="13" stroke-linecap="round"/><ellipse cx="104" cy="160" rx="54" ry="50" fill="#24211e"/><ellipse cx="92" cy="146" rx="26" ry="30" fill="#36312b"/><rect x="66" y="178" width="34" height="32" rx="16" fill="#1b1917"/><rect x="122" y="140" width="22" height="70" rx="11" fill="#24211e"/><rect x="142" y="148" width="20" height="62" rx="10" fill="#1b1917"/><ellipse cx="134" cy="208" rx="15" ry="5" fill="#d29a5c"/><ellipse cx="153" cy="208" rx="13" ry="5" fill="#c08a4f"/><circle cx="140" cy="78" r="38" fill="#24211e"/><ellipse cx="130" cy="66" rx="20" ry="16" fill="#36312b"/><rect x="150" y="80" width="64" height="34" rx="17" fill="#24211e"/><ellipse cx="184" cy="108" rx="26" ry="8" fill="#d29a5c"/><circle cx="211" cy="89" r="8" fill="#0d0c0b"/><circle cx="208" cy="86" r="2.4" fill="#fff" opacity=".6"/><ellipse cx="160" cy="57" rx="8" ry="3" fill="#d29a5c"/><circle cx="157" cy="68" r="6" fill="#fff"/><circle cx="159" cy="68" r="3.2" fill="#0d0c0b"/><path d="M120 46C100 50 94 86 104 112c14-2 24-26 22-60z" fill="#3a342e"/><path d="M106 112q24 14 54 3l3 12q-32 13-59-2z" fill="#ff5b36"/><circle cx="136" cy="132" r="7" fill="#f5c542"/></svg>';
 const top=x=>`<header class="top solo"><div class="wrap nav">${logo}<span>test anjing</span>${x?'<button type="button" class="xbtn" data-act="exit">Keluar</button>':'<span class="sub">Sekolah anjing pintar</span>'}</div></header>`;
 const xdlg=()=>S.ask?`<div class="veil" role="dialog" aria-modal="true" aria-labelledby="xh"><div class="vbox"><h2 id="xh">Keluar dari ujian?</h2><p>Jawaban di sesi ini tidak disimpan dan tidak masuk riwayat.${S.scr==='q'&&S.tc.mode!=='none'?' Waktu tetap berjalan selama Anda memutuskan.':''}</p><div class="row"><button type="button" class="btn" data-act="exit-yes">Ya, kembali ke beranda</button><button type="button" class="btn ghost" data-act="exit-no">Lanjut mengerjakan</button></div></div></div>`:'';
+const revList=(zs,showT)=>`<ol class="rv">${zs.map(({it,v})=>{const ok=v===it.a;return `<li><span class="st ${v==null?'sk':ok?'ok':'no'}">${v==null?'Kosong':ok?'Benar':'Salah'}</span>${showT?`<span class="ct">${byId(it.tid).name}</span>`:''}${it.c?`<span class="ct">${it.c}</span>`:''}${it.ctx?`<details class="cx"><summary>${it.psg?'Lihat bacaan':'Lihat data soal'}</summary><div class="scroll">${it.ctx}</div></details>`:''}<div class="rq">${it.q}</div>${v!=null&&!ok?`<p>Jawaban Anda: ${it.o[v]}</p>`:''}<p>Kunci: <b>${it.o[it.a]}</b></p><p class="why">${it.x}</p></li>`}).join('')}</ol>`;
 
 function home(){
  const h=hist(),sel=TESTS.filter(t=>S.on.includes(t.id)),q=sel.reduce((a,t)=>a+t.n,0),m=Math.round(sel.reduce((a,t)=>a+tmin(t),0)),bank=TESTS.reduce((a,t)=>a+t.qs.length,0);
+ const tog=(k,l,d)=>`<label class="tog"><input type="checkbox" data-rnd="${k}" ${S.rnd[k]?'checked':''}><span><b>${l}</b><small>${d}</small></span></label>`;
  return `<header class="top"><div class="wrap nav">${logo}<span>test anjing</span><span class="sub">Sekolah anjing pintar</span></div></header>
  <section class="hero band"><div class="wrap hero-in">
-  <div><h1>Seberapa pintar anjing ini?</h1><p class="lead">${TESTS.length} ujian untuk anjing yang ingin naik kelas: berhitung, berpikir, membaca, mengendus kesalahan, memimpin kawanan, dan berdagang tulang. Soalnya berbahasa Inggris, diambil acak dari bank ${bank} soal, satu per layar, dan rapornya keluar langsung.</p></div>
+  <div><h1>Seberapa pintar anjing ini?</h1><p class="lead">${TESTS.length} ujian untuk anjing yang ingin naik kelas: berhitung, berpikir, membaca, mengendus kesalahan, memimpin kawanan, dan berdagang tulang. Soalnya berbahasa Inggris, diambil acak dari bank ${bank} soal, dan angka soal hitungan selalu baru. Pembahasan muncul setiap selesai satu paket.</p></div>
   <form id="f" class="start" novalidate><label for="nm">Nama anjing</label><div class="row"><input id="nm" name="nm" autocomplete="off" placeholder="Misalnya Bruno" maxlength="60" value="${esc(S.name)}"><button class="btn" type="submit" ${sel.length?'':'disabled'}>Mulai ujian</button></div>
   <fieldset class="tc"><legend>Kontrol waktu</legend><div class="seg" role="radiogroup" aria-label="Mode waktu">${[['test','Per tes'],['q','Per soal'],['none','Tanpa waktu']].map(([k,l])=>`<button type="button" role="radio" aria-checked="${S.tc.mode===k}" data-tcm="${k}">${l}</button>`).join('')}</div>
   <div class="tco">${S.tc.mode==='test'?[[0.75,'Ketat ×0,75'],[1,'Standar'],[1.5,'Longgar ×1,5']].map(([v,l])=>`<button type="button" class="pill" aria-pressed="${S.tc.mult===v}" data-mult="${v}">${l}</button>`).join(''):S.tc.mode==='q'?[30,45,60,90,120].map(v=>`<button type="button" class="pill" aria-pressed="${S.tc.sec===v}" data-sec="${v}">${v} dtk</button>`).join('')+`<label class="cus" for="secx"><span>Lainnya</span><input id="secx" type="number" inputmode="numeric" min="10" max="600" step="5" value="${S.tc.sec}"><span>detik</span></label>`:'<span class="tcl">Waktu tidak dihitung. Cocok untuk belajar santai; skor tetap dihitung.</span>'}</div></fieldset>
-  <p class="small" style="margin:10px 0 0">${sel.length?`Terpilih ${sel.length} tes: ${q} soal, ${S.tc.mode==='none'?'tanpa batas waktu':'sekitar '+m+' menit'}. Ada jeda di antara tes.`:'Pilih minimal satu tes di bawah.'}</p></form>
+  <p class="small" style="margin:10px 0 0">${sel.length?`Terpilih ${sel.length} tes: ${q} soal, ${S.tc.mode==='none'?'tanpa batas waktu':'sekitar '+m+' menit'}.`:'Pilih minimal satu tes di bawah.'}</p></form>
  </div></section>
  <section class="band"><div class="wrap grid2">
-  <div><h2>Pilih tes</h2><ul class="tests">${TESTS.map(t=>{const on=S.on.includes(t.id);return `<li class="${on?'':'off'}"><input type="checkbox" id="c-${t.id}" data-tsel="${t.id}" ${on?'checked':''}><label for="c-${t.id}"><b>${t.name}</b><span class="tag">${t.kind}</span></label><span class="tm">${tlabel(t)}<small>${t.likert?t.n+' pernyataan':t.n+' dari '+t.qs.length+' soal'}</small></span><p>${t.desc}</p></li>`}).join('')}</ul><div class="tot"><span>Terpilih</span><span class="tm">${q} soal, ${S.tc.mode==='none'?'tanpa waktu':'± '+m+' mnt'}</span></div>
+  <div><h2>Pilih tes</h2><ul class="tests">${TESTS.map(t=>{const on=S.on.includes(t.id),u=unseenCount(t);return `<li class="${on?'':'off'}"><input type="checkbox" id="c-${t.id}" data-tsel="${t.id}" ${on?'checked':''}><label for="c-${t.id}"><b>${t.name}</b><span class="tag">${t.kind}</span></label><span class="tm">${tlabel(t)}<small>${t.likert?t.n+' pernyataan':t.n+' dari '+t.qs.length+' soal'}</small>${!t.likert&&S.rnd.fresh?`<small>${u?u+' belum keluar':'semua sudah keluar'}</small>`:''}</span><p>${t.desc}</p></li>`}).join('')}</ul><div class="tot"><span>Terpilih</span><span class="tm">${q} soal, ${S.tc.mode==='none'?'tanpa waktu':'± '+m+' mnt'}</span></div>
   <p class="small">Soal disusun orisinal untuk latihan, mengikuti tipe dan format tes online pada daftar acuan di bawah. Ini bukan soal resmi ujian mana pun.</p></div>
-  <aside><h2>Aturan main</h2><ul class="rules"><li>Satu soal per layar. Soal yang sudah lewat tidak bisa diulang, seperti tulang yang sudah dikubur.</li><li>${S.tc.mode==='q'?`Setiap soal punya ${S.tc.sec} detik. Kalau waktunya habis, soal otomatis lewat dan dihitung kosong.`:S.tc.mode==='none'?'Tidak ada batas waktu, tapi skor tetap dihitung.':'Setiap tes punya waktu sendiri. Saat waktu habis, soal yang belum dijawab dihitung kosong.'}</li><li>Soal yang dilewati dihitung salah, tapi tidak ada pengurangan nilai. Kalau ragu, tebak saja.</li><li>Kalau kabur ke tab atau jendela lain, soal disembunyikan, waktu tetap jalan, dan kejadiannya tercatat di rapor.</li><li>Kalkulator dan kertas coretan boleh dipakai.</li><li>Keyboard: tekan A–D atau 1–5 untuk memilih, lalu Enter untuk lanjut.</li></ul>
+  <aside><h2>Pengacakan</h2><div class="togs">${tog('order','Acak urutan tes','Tes tidak selalu mulai dari numerik.')}${tog('fresh','Utamakan soal yang belum keluar','Soal yang belum pernah tampil di perangkat ini keluar lebih dulu.')}${tog('mix','Campur semua soal','Soal dari semua tes terpilih digabung jadi satu sesi acak. Tes gaya kerja tetap terpisah.')}</div>
+  <p class="small">Soal hitungan memakai angka baru setiap percobaan. ${seen.size?`<button type="button" class="lnk" data-act="reseen">Reset catatan soal yang sudah keluar</button>`:''}</p>
+  <h2>Aturan main</h2><ul class="rules"><li>Satu soal per layar. Soal yang sudah lewat tidak bisa diulang, seperti tulang yang sudah dikubur.</li><li>${S.tc.mode==='q'?`Setiap soal punya ${S.tc.sec} detik. Kalau waktunya habis, soal otomatis lewat dan dihitung kosong.`:S.tc.mode==='none'?'Tidak ada batas waktu, tapi skor tetap dihitung.':'Setiap paket punya waktu sendiri. Saat waktu habis, soal yang belum dijawab dihitung kosong.'}</li><li>Soal yang dilewati dihitung salah, tapi tidak ada pengurangan nilai. Kalau ragu, tebak saja.</li><li>Setiap paket selesai, pembahasan dan jawaban Anda langsung ditampilkan.</li><li>Kalau kabur ke tab atau jendela lain, soal disembunyikan, waktu tetap jalan, dan kejadiannya tercatat di rapor.</li><li>Kalkulator dan kertas coretan boleh dipakai.</li><li>Keyboard: tekan A–D atau 1–5 untuk memilih, lalu Enter untuk lanjut.</li></ul>
   ${h.length?`<h2>Riwayat di perangkat ini</h2><ul class="hist">${h.map(r=>`<li><span>${esc(r.name)}<small>${esc(r.date)}${r.k?', '+(Number(r.k)||0)+' tes':''}${r.tcl?', '+esc(r.tcl):''}</small></span><b>${Number(r.overall)||0}%</b></li>`).join('')}</ul><button class="btn ghost sm" data-act="clear">Hapus riwayat</button>`:''}</aside>
  </div></section>
  <section class="band src"><div class="wrap"><h2>Acuan format soal</h2><p class="small">Tipe soal, durasi, dan cara kerja aplikasi ini disusun berdasarkan sumber berikut.</p><ol class="srcl">${SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a><span>${s[2]}</span></li>`).join('')}</ol></div></section>`;
 }
 function intro(){
- const t=T();
+ const p=P();
  return `${top(1)}<section class="band" style="flex:1"><div class="wrap intro"><div>
- <h1>${t.name}</h1><p class="lead">${t.desc}</p>
- <dl class="facts"><div><dt>Tes</dt><dd>${S.ti+1} dari ${S.run.length}</dd></div><div><dt>${t.likert?'Pernyataan':'Soal'}</dt><dd>${t.n}</dd></div><div><dt>Waktu</dt><dd>${S.tc.mode==='q'?S.tc.sec+' detik per soal':S.tc.mode==='none'?'Bebas':Math.round(t.min*S.tc.mult)+' menit'}</dd></div><div><dt>Jenis</dt><dd>${t.kind}</dd></div></dl>
- <p class="note">${t.tip}${S.tc.mode==='none'?'':' Waktu mulai berjalan saat Anda menekan tombol di bawah.'}</p><button class="btn" data-act="begin">Mulai tes</button></div>
+ <h1>${p.name}</h1><p class="lead">${p.desc}</p>
+ <dl class="facts"><div><dt>Paket</dt><dd>${S.ti+1} dari ${S.pk.length}</dd></div><div><dt>${p.likert?'Pernyataan':'Soal'}</dt><dd>${p.n}</dd></div><div><dt>Waktu</dt><dd>${S.tc.mode==='q'?S.tc.sec+' detik per soal':S.tc.mode==='none'?'Bebas':Math.round(p.min*S.tc.mult)+' menit'}</dd></div><div><dt>Jenis</dt><dd>${p.kind}</dd></div></dl>
+ <p class="note">${p.tip}${S.tc.mode==='none'?'':' Waktu mulai berjalan saat Anda menekan tombol di bawah.'}</p><button class="btn" data-act="begin">Mulai tes</button></div>
  <div class="art">${dog}</div></div></section>${xdlg()}`;
 }
 function quest(){
- const t=T(),p=S.plan[S.ti],oi=p.order[S.qi],q=t.qs[oi],n=p.order.length;
- const opts=t.likert?LK.map((l,i)=>({i:i+1,l})):p.perms[oi].map(i=>({i,l:q.o[i]}));
- return `<div class="qbar"><div class="qb-in">${logo}<b class="qt">${t.name}</b><span class="qc">${S.qi+1}/${n}</span><span id="tm" class="timer" aria-label="${S.tc.mode==='q'?'Sisa waktu soal ini':'Sisa waktu tes'}">${S.tc.mode==='none'?'Bebas':fmt(S.ends-Date.now())}</span><button type="button" class="xbtn" data-act="exit">Keluar</button></div><div class="prog"><i style="width:${S.qi/n*100}%"></i></div></div>
+ const p=P(),it=p.items[S.qi],n=p.n;
+ if(!it.lk&&!seen.has(it.id)){seen.add(it.id);saveSeen();}
+ const opts=it.lk?LK.map((l,i)=>({i:i+1,l})):it.perm.map(i=>({i,l:it.o[i]}));
+ return `<div class="qbar"><div class="qb-in">${logo}<b class="qt">${p.name}</b><span class="qc">${S.qi+1}/${n}</span><span id="tm" class="timer" aria-label="${S.tc.mode==='q'?'Sisa waktu soal ini':'Sisa waktu tes'}">${S.tc.mode==='none'?'Bebas':fmt(S.ends-Date.now())}</span><button type="button" class="xbtn" data-act="exit">Keluar</button></div><div class="prog"><i style="width:${S.qi/n*100}%"></i></div></div>
  <main class="band qmain"><div class="wrap qgrid">
-  <div class="stem"><p class="qn">Pertanyaan ${S.qi+1} dari ${n}${t.likert?', pilih seberapa tepat pernyataan ini menggambarkan Anda':q.ctx&&q.ctx[0]==='p'?', berdasarkan bacaan':''}</p>${q.ctx?`<div class="scroll">${CTX[q.ctx]}</div>`:''}<div class="qq">${q.q}</div></div>
-  <div class="opts" role="radiogroup" aria-label="Pilihan jawaban">${opts.map((o,k)=>`<button type="button" class="opt" role="radio" aria-checked="${S.sel===o.i}" data-pick="${o.i}"><span class="key">${t.likert?o.i:'ABCDE'[k]}</span><span>${o.l}</span></button>`).join('')}</div>
+  <div class="stem"><p class="qn">Pertanyaan ${S.qi+1} dari ${n}${p.id==='mix'?`, ${byId(it.tid).name.toLowerCase()}`:''}${it.lk?', pilih seberapa tepat pernyataan ini menggambarkan Anda':it.psg?', berdasarkan bacaan':''}</p>${it.ctx?`<div class="scroll">${it.ctx}</div>`:''}<div class="qq">${it.q}</div></div>
+  <div class="opts" role="radiogroup" aria-label="Pilihan jawaban">${opts.map((o,k)=>`<button type="button" class="opt" role="radio" aria-checked="${S.sel===o.i}" data-pick="${o.i}"><span class="key">${it.lk?o.i:'ABCDE'[k]}</span><span>${o.l}</span></button>`).join('')}</div>
  </div></main>
  <div class="qfoot"><div class="wrap qf-in"><button type="button" class="btn ghost" data-act="skip">Lewati</button><button type="button" class="btn" data-act="next" ${S.sel==null?'disabled':''}>Simpan &amp; lanjut</button></div></div>
  ${S.hid?`<div class="veil" role="dialog" aria-modal="true" aria-labelledby="vh"><div class="vbox"><h2 id="vh">Soal disembunyikan</h2><p>Anda meninggalkan halaman tes. Kejadian ini tercatat (${S.flags} kali) dan waktu tetap berjalan.</p><button type="button" class="btn" data-act="show">Tampilkan soal</button></div></div>`:''}${xdlg()}`;
 }
 function done(){
- const t=T(),p=S.plan[S.ti],a=S.ans[t.id]||[],n=p.order.length,got=p.order.filter(i=>a[i]!=null).length,last=S.ti===S.run.length-1,nx=last?null:byId(S.run[S.ti+1]);
- return `${top(1)}<section class="band" style="flex:1"><div class="wrap intro"><div>
- <h1>${S.timeout?'Waktu habis':'Tes selesai'}</h1><p class="lead">${t.name}: ${got} dari ${n} soal dijawab.${S.timeout?' Soal yang belum dijawab dihitung kosong.':''}${S.qto?` ${S.qto} soal lewat karena waktunya habis.`:''}</p>
- ${last?`<p>Itu tes terakhir. Hasil lengkap dan pembahasan sudah siap.</p><button class="btn" data-act="finish">Lihat hasil</button>`:`<dl class="facts"><div><dt>Berikutnya</dt><dd>${nx.name}</dd></div><div><dt>Waktu</dt><dd>${S.tc.mode==='q'?S.tc.sec+' dtk/soal':S.tc.mode==='none'?'Bebas':Math.round(nx.min*S.tc.mult)+' menit'}</dd></div></dl><p class="note">Minum air dulu. Waktu tes berikutnya baru berjalan setelah Anda menekan Mulai tes.</p><button class="btn" data-act="cont">Lanjut ke tes berikutnya</button>`}
- </div><div class="art">${dog}</div></div></section>${xdlg()}`;
+ const p=P(),n=p.n,got=p.ans.filter(v=>v!=null).length,last=S.ti===S.pk.length-1,nx=last?null:S.pk[S.ti+1];
+ const zs=p.items.map((it,i)=>({it,v:p.ans[i]})),c=zs.filter(z=>z.v===z.it.a).length;
+ const go2=last?`<button class="btn" data-act="finish">Lihat rapor</button>`:`<button class="btn" data-act="cont">Lanjut ke paket berikutnya</button>`;
+ return `${top(1)}<section class="band"><div class="wrap intro"><div>
+ <h1>${S.timeout?'Waktu habis':'Paket selesai'}</h1><p class="lead">${p.name}: ${got} dari ${n} soal dijawab${p.likert?'':`, <b>${c} benar</b> (${Math.round(c/n*100)}%)`}.${S.timeout?' Soal yang belum dijawab dihitung kosong.':''}${S.qto?` ${S.qto} soal lewat karena waktunya habis.`:''}</p>
+ ${last?`<p>Itu paket terakhir.${p.likert?'':' Pelajari pembahasannya di bawah, lalu buka rapor lengkap.'}</p>`:`<dl class="facts"><div><dt>Berikutnya</dt><dd>${nx.name}</dd></div><div><dt>Waktu</dt><dd>${S.tc.mode==='q'?S.tc.sec+' dtk/soal':S.tc.mode==='none'?'Bebas':Math.round(nx.min*S.tc.mult)+' menit'}</dd></div></dl><p class="note">${p.likert?'':'Pelajari pembahasan di bawah dulu. '}Waktu paket berikutnya baru berjalan setelah Anda menekan Mulai tes.</p>`}${go2}
+ </div><div class="art">${dog}</div></div></section>
+ ${p.likert?'':`<section class="band" style="padding-top:0"><div class="wrap"><h2>Pembahasan ${p.name.toLowerCase()}</h2><p class="small">Bandingkan jawaban Anda dengan kunci dan alasannya. Soal hitungan memakai angka yang tadi Anda kerjakan.</p>${revList(zs,p.id==='mix')}<div class="acts">${go2}</div></div></section>`}${xdlg()}`;
 }
 function score(){
- const per=S.run.map((id,k)=>({t:byId(id),p:S.plan[k]})).filter(x=>!x.t.likert).map(({t,p})=>{const a=S.ans[t.id]||[],c=p.order.filter(i=>a[i]===t.qs[i].a).length,sk=p.order.filter(i=>a[i]==null).length;return{id:t.id,name:t.name,c,sk,n:p.order.length,p:Math.round(c/p.order.length*100)}});
+ const all=S.pk.flatMap(p=>p.items.map((it,i)=>({it,v:p.ans[i]})));
+ const per=TESTS.filter(t=>!t.likert).map(t=>{const xs=all.filter(z=>z.it.tid===t.id);if(!xs.length)return null;const c=xs.filter(z=>z.v===z.it.a).length,sk=xs.filter(z=>z.v==null).length;return{id:t.id,name:t.name,c,sk,n:xs.length,p:Math.round(c/xs.length*100)}}).filter(Boolean);
  const overall=per.length?Math.round(per.reduce((s,x)=>s+x.p,0)/per.length):null;
- const bt=byId('big5'),ba=S.ans.big5;
- const traits=S.run.includes('big5')?Object.keys(TR).map(k=>{const v=bt.qs.map((q,i)=>q.t===k&&ba&&ba[i]!=null?(q.r?6-ba[i]:ba[i]):null).filter(x=>x!=null);return{k,p:v.length?Math.round((v.reduce((a,b)=>a+b,0)/v.length-1)/4*100):null}}):[];
- return{per,overall,traits,flags:S.flags,date:now(),name:S.name,k:S.run.length,tcl:tcText()};
+ const bx=all.filter(z=>z.it.lk);
+ const traits=bx.length?Object.keys(TR).map(k=>{const v=bx.filter(z=>z.it.t===k&&z.v!=null).map(z=>z.it.r?6-z.v:z.v);return{k,p:v.length?Math.round((v.reduce((a,b)=>a+b,0)/v.length-1)/4*100):null}}):[];
+ return{per,overall,traits,flags:S.flags,date:now(),name:S.name,k:per.length+(traits.length?1:0),tcl:tcText()};
 }
 function result(){
  const r=S.res,b=r.overall==null?['Profil saja','Tidak ada tes bernilai yang dipilih']:band(r.overall);
- const rev=S.run.map((id,k)=>({t:byId(id),p:S.plan[k]})).filter(x=>!x.t.likert).map(({t,p})=>{const a=S.ans[t.id]||[],pr=r.per.find(x=>x.id===t.id),cx=[...new Set(p.order.map(i=>t.qs[i].ctx).filter(Boolean))];return `<details><summary>${t.name}: ${pr.c} dari ${pr.n} benar</summary>${cx.map(c=>`<div class="scroll" style="margin-top:12px">${CTX[c]}</div>`).join('')}<ol class="rv">${p.order.map(i=>{const q=t.qs[i],v=a[i],ok=v===q.a;return `<li><span class="st ${v==null?'sk':ok?'ok':'no'}">${v==null?'Kosong':ok?'Benar':'Salah'}</span>${q.c?`<span class="ct">${q.c}</span>`:''}<div style="margin-top:6px;font-weight:700">${q.q}</div>${v!=null&&!ok?`<p>Jawaban Anda: ${q.o[v]}</p>`:''}<p>Kunci: <b>${q.o[q.a]}</b></p><p class="why">${q.x}</p></li>`}).join('')}</ol></details>`}).join('');
+ const all=S.pk.flatMap(p=>p.items.map((it,i)=>({it,v:p.ans[i]})));
+ const rev=r.per.map(x=>`<details><summary>${x.name}: ${x.c} dari ${x.n} benar</summary>${revList(all.filter(z=>z.it.tid===x.id),false)}</details>`).join('');
  const scored=r.per.length;
  return `${top()}<section class="hero band"><div class="wrap res-top">
   <div><h1>Rapor ${esc(r.name)}</h1><p class="lead">${esc(r.date)}, ${esc(r.tcl)}. ${scored?`Skor total adalah rata-rata ${scored} tes dengan bobot sama.`:''}${r.traits.length?' Tes gaya kerja tidak dinilai benar atau salah.':''}</p><div class="chips"><span class="chip">${b[0]}</span><span class="chip">Kabur dari tab: ${r.flags}× (${tier(r.flags)})</span></div></div>
@@ -410,25 +487,35 @@ function result(){
   <div>${scored?`<h2>Skor per tes</h2><div class="bars">${r.per.map(x=>`<div class="bar"><span class="bl">${x.name}</span><span class="bv">${x.p}%</span><span class="bt"><i class="${x.p>=80?'hi':x.p<60?'lo':''}" style="width:${Math.max(x.p,1)}%"></i></span><small>${x.c} dari ${x.n} benar${x.sk?`, ${x.sk} kosong`:''}. ${band(x.p)[0]}.</small></div>`).join('')}</div><p class="small">Ambang latihan: 80% ke atas anjing pintar, 60–79% anjing baik. Ini ambang simulasi, bukan standar resmi mana pun.</p>`:''}</div>
   <div>${r.traits.length?`<h2>Profil gaya kerja</h2>${r.traits.map(x=>{const d=TR[x.k];return `<div class="tr"><b>${d[0]}</b>${x.p==null?' <span class="small">tidak dijawab</span>':''}<div class="poles"><span>${d[1]}</span><span>${d[2]}</span></div><div class="track">${x.p==null?'':`<i style="left:${x.p}%"></i>`}</div></div>`}).join('')}<p class="small">Memakai butir Mini-IPIP (Donnellan dkk., 2006), empat pernyataan per dimensi. Hasilnya gambaran kasar; tidak ada posisi yang lebih baik dari yang lain.</p>`:''}</div>
  </div></section>
- <section class="band" style="padding-top:0"><div class="wrap">${rev?`<h2>Pembahasan</h2>${rev}`:''}
+ <section class="band" style="padding-top:0"><div class="wrap">${rev?`<h2>Pembahasan lengkap</h2>${rev}`:''}
   <div class="acts"><button class="btn" data-act="copy">Salin ringkasan</button><button class="btn ghost" data-act="again">Ulangi ujian</button><span id="msg" role="status"></span></div></div></section>`;
 }
 const VIEWS={home,intro,q:quest,done,result};
 function render(){$('#app').innerHTML=VIEWS[S.scr]();}
 function go(){render();window.scrollTo(0,0);}
+function draw(t){
+ const ids=t.qs.map((e,i)=>qid(t,e,i)),idx=rng(t.qs.length);
+ let pick;
+ if(t.likert)pick=idx;
+ else if(S.rnd.fresh){const un=shuf(idx.filter(i=>!seen.has(ids[i]))),sn=shuf(idx.filter(i=>seen.has(ids[i])));if(un.length<t.n){ids.forEach(x=>seen.delete(x));saveSeen();}pick=shuf(un.concat(sn).slice(0,t.n));}
+ else pick=shuf(idx).slice(0,t.n);
+ return pick.map(i=>mat(t,t.qs[i],i)).filter(Boolean);
+}
 function start(){
  const el=$('#nm');S.name=(el&&el.value.trim())||'Bruno';
  const sx=$('#secx');if(sx){S.tc.sec=clampSec(sx.value);saveTc();}
- S.run=TESTS.filter(t=>S.on.includes(t.id)).map(t=>t.id);
- if(!S.run.length)return;
- S.plan=S.run.map(id=>{const t=byId(id),order=t.likert?rng(t.qs.length):shuf(rng(t.qs.length)).slice(0,t.n);return{order,perms:t.qs.map(q=>t.likert||q.fix?rng((q.o||[]).length):shuf(rng(q.o.length)))}});
- S.ans={};S.flags=0;S.ti=0;S.res=null;S.scr='intro';go();
+ let sel=TESTS.filter(t=>S.on.includes(t.id));if(!sel.length)return;
+ if(S.rnd.order)sel=shuf(sel);
+ let pkgs=sel.map(t=>({id:t.id,name:t.name,kind:t.kind,desc:t.desc,tip:t.tip,min:t.min,likert:!!t.likert,items:draw(t)}));
+ if(S.rnd.mix){const sc=pkgs.filter(p=>!p.likert),lk=pkgs.filter(p=>p.likert);if(sc.length>1)pkgs=[{id:'mix',name:'Ujian campuran',kind:`Campuran ${sc.length} tes`,desc:`Soal dari ${sc.map(p=>p.name.toLowerCase()).join(', ')} diacak jadi satu sesi.`,tip:'Jenis soal berganti-ganti tanpa aba-aba. Baca setiap soal dengan teliti.',min:sc.reduce((a,p)=>a+p.min,0),likert:false,items:shuf(sc.flatMap(p=>p.items))},...lk];}
+ S.pk=pkgs.map(p=>Object.assign(p,{n:p.items.length,ans:Array(p.items.length).fill(null)}));
+ S.flags=0;S.ti=0;S.res=null;S.scr='intro';go();
 }
-function begin(){const t=T(),m=S.tc.mode;S.ans[t.id]=Array(t.qs.length).fill(null);S.qi=0;S.sel=null;S.hid=false;S.timeout=false;S.qto=0;S.ends=m==='test'?Date.now()+t.min*S.tc.mult*6e4:m==='q'?Date.now()+S.tc.sec*1e3:0;S.scr='q';go();}
+function begin(){const p=P(),m=S.tc.mode;p.ans=Array(p.n).fill(null);S.qi=0;S.sel=null;S.hid=false;S.timeout=false;S.qto=0;S.ends=m==='test'?Date.now()+p.min*S.tc.mult*6e4:m==='q'?Date.now()+S.tc.sec*1e3:0;S.scr='q';go();}
 function endT(to){S.timeout=to;S.sel=null;S.hid=false;S.scr='done';go();}
 function next(skip){
- const t=T(),p=S.plan[S.ti];S.ans[t.id][p.order[S.qi]]=skip?null:S.sel;S.sel=null;S.qi++;
- if(S.qi>=p.order.length){endT(false);return}
+ const p=P();p.ans[S.qi]=skip?null:S.sel;S.sel=null;S.qi++;
+ if(S.qi>=p.n){endT(false);return}
  if(S.tc.mode==='q')S.ends=Date.now()+S.tc.sec*1e3;
  if(S.hid)render();else go();
 }
@@ -453,6 +540,7 @@ function pick(v){
  document.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-checked',String(+b.dataset.pick===v)));
  const n=$('[data-act=next]');if(n)n.disabled=false;
 }
+function rehome(sel){const y=window.scrollY;render();window.scrollTo(0,y);const f=sel&&document.querySelector(sel);if(f)f.focus();}
 document.addEventListener('click',e=>{
  const p=e.target.closest('[data-pick]');if(p){pick(+p.dataset.pick);return}
  const tm=e.target.closest('[data-tcm],[data-mult],[data-sec]');
@@ -465,16 +553,17 @@ document.addEventListener('click',e=>{
  else if(a==='show'){S.hid=false;render();}
  else if(a==='exit'){S.ask=true;render();const n=$('[data-act=exit-no]');if(n)n.focus();}
  else if(a==='exit-no'){S.ask=false;render();}
- else if(a==='exit-yes'){S.ask=false;S.hid=false;S.sel=null;S.run=[];S.plan=[];S.ans={};S.res=null;S.scr='home';go();}
+ else if(a==='exit-yes'){S.ask=false;S.hid=false;S.sel=null;S.pk=[];S.res=null;S.scr='home';go();}
  else if(a==='cont'){S.ti++;S.scr='intro';go();}
  else if(a==='finish')finish();
- else if(a==='again'){S.scr='home';S.res=null;S.ans={};go();}
- else if(a==='clear'){saveHist([]);render();}
+ else if(a==='again'){S.scr='home';S.res=null;S.pk=[];go();}
+ else if(a==='clear'){saveHist([]);rehome();}
+ else if(a==='reseen'){seen.clear();saveSeen();rehome();}
  else if(a==='copy'){try{navigator.clipboard.writeText(summary()).then(()=>msg('Ringkasan tersalin.'),()=>msg('Browser menolak menyalin.'))}catch(err){msg('Browser menolak menyalin.')}}
 });
-function rehome(sel){const y=window.scrollY;render();window.scrollTo(0,y);const f=document.querySelector(sel);if(f)f.focus();}
 document.addEventListener('change',e=>{
  if(e.target.id==='secx'){S.tc.sec=clampSec(e.target.value);saveTc();rehome('#secx');return}
+ const r=e.target.closest('[data-rnd]');if(r){S.rnd[r.dataset.rnd]=r.checked;saveRnd();rehome(`[data-rnd="${r.dataset.rnd}"]`);return}
  const c=e.target.closest('[data-tsel]');if(!c)return;
  const id=c.dataset.tsel;S.on=c.checked?[...new Set([...S.on,id])]:S.on.filter(x=>x!==id);
  rehome('#c-'+id);
@@ -496,7 +585,7 @@ document.addEventListener('copy',e=>{if(S.scr==='q')e.preventDefault()});
 document.addEventListener('contextmenu',e=>{if(S.scr==='q')e.preventDefault()});
 setInterval(tick,250);
 window.claude?.hot?.snapshot?.(()=>S);
-const boot=d=>{if(d&&d.v===4)Object.assign(S,d);if(S.scr==='result'&&!S.res)S.scr='home';render();tick();};
+const boot=d=>{if(d&&d.v===5)Object.assign(S,d);if(S.scr==='result'&&!S.res)S.scr='home';if(S.scr!=='home'&&!S.pk.length)S.scr='home';render();tick();};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
